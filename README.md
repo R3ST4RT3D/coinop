@@ -1,75 +1,24 @@
-# React + TypeScript + Vite
+# COINOP — CS2 Major Pick'Em & Tournament Simulator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**COINOP** is a client-side, deterministic esports tournament simulator and Pick'Em optimizer built with **React, TypeScript, Vite, and Web Workers**. It models 16-team Valve Swiss stages via Monte Carlo simulation and solves 8-team Single-Elimination Playoffs across all 128 exact bracket states.
 
-Currently, two official plugins are available:
+## Core Capabilities
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Off-Thread Monte Carlo Swiss Engine:** Runs 2,500 to 25,000+ deterministic simulations in a dedicated Web Worker (`src/workers/sim.worker.ts`) using Valve's Buchholz seeding, rematch avoidance, and BO1/BO3/BO5 map-veto mechanics.
+- **Dual-Model & Minimax Pick'Em Optimizer:** Compares **Fundamental (VRS/Elo)** vs. **Market** odds, detects `3-0` / `0-3` Round 1–3 collision risks, and computes both **Max Pass Rate** and **Minimax-Hedged** Pick'Em cards.
+- **Empirical Bayes Map-Offset Shrinkage:** Converts raw team map W–L records into stabilized Elo map deltas (`computeMapOffsetsFromRecords`), preventing small-sample noise from skewing veto probabilities.
+- **Live Multi-Round Progression & Rooting Guide:** Lock completed match winners to auto-advance Swiss rounds (`R1 -> R5`) and compute pass-rate swings (`Who to Root For`) across every remaining matchup.
+- **Exact 128-State Playoff Solver:** Evaluates all 128 Quarterfinal-to-Grand-Final paths instantaneously, supporting BO3/BO5 Grand Finals, interactive upset locking, and **Diamond Coin** sweep optimization.
+- **Automated Data Sync CLI:** Includes Node.js scripts to pull live Valve Regional Standings (`npm run sync:vrs`) and Liquipedia stage results (`npm run sync:live`) directly into static tournament presets.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React, TypeScript, Tailwind CSS, Vite
+- **Compute:** Native Web Workers, deterministic PRNG, Vitest unit test suite
+- **Data Pipelines:** Node.js CLI scripts (`scripts/sync-vrs.mjs`, `scripts/sync-live.mjs`)
 
-## Expanding the ESLint configuration
+## Local Development
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+```bash
+npm install
+npm run dev
