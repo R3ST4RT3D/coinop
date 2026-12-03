@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hud-bg: #0b0e11;
+  --color-hud-panel: #12171d;
+  --color-hud-border: #242d38;
+  --color-hud-amber: #f5a623;
+  --color-hud-green: #22c55e;
+  --color-hud-red: #ef4444;
+  --color-hud-muted: #7b8794;
+}
+
+body {
+  background-color: var(--color-hud-bg);
+  color: #e6edf3;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
