@@ -1,92 +1,88 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type {
   StageFormatConfig,
   SwissMatch,
   SwissState,
   TeamProfile,
 } from '../engine/types';
-import { applyRoundResults, generateRoundMatches } from '../engine/swiss';
+import { generateRoundMatches } from '../engine/swiss';
 import type { RootingMatchImpact } from '../engine/optimizer';
 import { TeamBadge } from './TeamBadge';
 
 interface LiveTrackerPanelProps {
   teams: TeamProfile[];
   formatConfig: StageFormatConfig;
-  baseRound: number;
-  lockedWinners: Record<string, string>;
+  activeState: SwissState;
+  completedByRound: Record<number, Record<string, string>>;
   hasPresetLiveRound1: boolean;
   rootingGuide: RootingMatchImpact[] | null;
   isComputingRooting: boolean;
-  onToggleMatchWinner: (matchKey: string, winnerId: string | undefined) => void;
+  onToggleMatchWinner: (round: number, matchKey: string, winnerId: string | undefined) => void;
   onApplyLiveRound1Snapshot: () => void;
-  onClearLocks: () => void;
+  onClearAllLocks: () => void;
   onComputeRooting: () => void;
 }
 
 export function LiveTrackerPanel({
   teams,
   formatConfig,
-  baseRound,
-  lockedWinners,
+  activeState,
+  completedByRound,
   hasPresetLiveRound1,
   rootingGuide,
   isComputingRooting,
   onToggleMatchWinner,
   onApplyLiveRound1Snapshot,
-  onClearLocks,
+  onClearAllLocks,
   onComputeRooting,
 }: LiveTrackerPanelProps) {
-  const [expandedRound, setExpandedRound] = useState(false);
+  const [expandedRound, setExpandedRound] = useState(true);
+  const [selectedRound, setSelectedRound] = useState<number>(activeState.round);
+
+  useEffect(() => {
+    setSelectedRound(Math.min(5, activeState.round));
+  }, [activeState.round]);
 
   const teamById = new Map(teams.map((t) => [t.id, t]));
+  const totalLocked = Object.values(completedByRound).reduce(
+    (sum, r) => sum + Object.keys(r).length,
+    0,
+  );
 
-  const activeState: SwissState = {
-    round: baseRound,
-    teams: Object.fromEntries(
-      teams.map((t) => [
-        t.id,
-        {
-          id: t.id,
-          initialSeed: t.initialSeed,
-          wins: 0,
-          losses: 0,
-          opponents: [],
-        },
-      ]),
-    ),
-    matches: [],
-  };
-
+  // Reconstruct SwissState up to selectedRound so user can view/edit active or prior rounds
   const currentMatches: SwissMatch[] =
-    baseRound <= 5 ? generateRoundMatches(activeState, formatConfig) : [];
+    activeState.round <= 5 ? generateRoundMatches(activeState, formatConfig) : [];
 
-  const lockedCount = Object.keys(lockedWinners).length;
-  const completedInRound: SwissMatch[] = currentMatches.flatMap((m) => {
+  const activeRoundLocks = completedByRound[activeState.round] ?? {};
+  const lockedInActive = currentMatches.filter((m) => {
     const key = `${m.teamAId}::${m.teamBId}`;
     const revKey = `${m.teamBId}::${m.teamAId}`;
-    const winnerId = lockedWinners[key] ?? lockedWinners[revKey];
-    return winnerId ? [{ ...m, winnerId }] : [];
-  });
+    return Boolean(activeRoundLocks[key] ?? activeRoundLocks[revKey]);
+  }).length;
 
-  const previewAdvancedState =
-    baseRound <= 5 && completedInRound.length === currentMatches.length && currentMatches.length > 0
-      ? applyRoundResults(activeState, completedInRound)
-      : null;
+  const qualifiedCount = Object.values(activeState.teams).filter((t) => t.wins === 3).length;
+  const eliminatedCount = Object.values(activeState.teams).filter((t) => t.losses === 3).length;
 
   return (
     <section className="rounded-xl border border-zinc-800/90 bg-[#0d1117]/95 p-4 shadow-xl">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
         <div>
-          <h2 className="font-mono text-sm font-bold tracking-wider text-zinc-100 uppercase">
-            Live Match Locks &amp; Rooting Guide
-          </h2>
+          <div className="flex items-center gap-2">
+            <h2 className="font-mono text-sm font-bold tracking-wider text-zinc-100 uppercase">
+              Live Swiss Progression &amp; Rooting
+            </h2>
+            <span className="rounded bg-emerald-500/15 border border-emerald-500/30 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">
+              {activeState.round > 5 ? 'STAGE COMPLETE' : `ROUND ${activeState.round} ACTIVE`}
+            </span>
+          </div>
           <p className="mt-0.5 text-xs text-zinc-400">
-            Lock completed Round {baseRound} winners to condition odds, or compute pass-rate swings.
+            Qualified: {qualifiedCount}/8 · Eliminated: {eliminatedCount}/8 · Lock winners to
+            auto-advance Swiss rounds.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          {hasPresetLiveRound1 && baseRound === 1 && (
+          {hasPresetLiveRound1 && totalLocked === 0 && (
             <button
               type="button"
               onClick={onApplyLiveRound1Snapshot}
@@ -95,19 +91,19 @@ export function LiveTrackerPanel({
               LOAD R1 RESULTS
             </button>
           )}
-          {lockedCount > 0 && (
+          {totalLocked > 0 && (
             <button
               type="button"
-              onClick={onClearLocks}
+              onClick={onClearAllLocks}
               className="rounded border border-zinc-700 bg-zinc-900 px-2 py-1 font-mono text-[11px] text-zinc-300 hover:border-zinc-500 transition cursor-pointer"
             >
-              CLEAR ({lockedCount})
+              RESET ALL ({totalLocked})
             </button>
           )}
           <button
             type="button"
             onClick={onComputeRooting}
-            disabled={isComputingRooting || baseRound > 5}
+            disabled={isComputingRooting || activeState.round > 5}
             className="rounded border border-cyan-500/40 bg-cyan-500/15 px-2.5 py-1 font-mono text-[11px] font-bold text-cyan-300 hover:bg-cyan-500/25 disabled:opacity-40 transition cursor-pointer"
           >
             {isComputingRooting ? 'COMPUTING...' : '🎯 WHO TO ROOT FOR'}
@@ -115,20 +111,56 @@ export function LiveTrackerPanel({
         </div>
       </div>
 
-      <div className="mt-3">
+      {/* Round Progress Pills */}
+      <div className="mt-3 flex items-center gap-1.5 font-mono text-[11px]">
+        {[1, 2, 3, 4, 5].map((r) => {
+          const isDone = r < activeState.round;
+          const isCurrent = r === activeState.round;
+          return (
+            <button
+              key={r}
+              type="button"
+              onClick={() => {
+                setSelectedRound(r);
+                setExpandedRound(true);
+              }}
+              className={`rounded px-2 py-1 border transition cursor-pointer ${
+                isCurrent
+                  ? 'border-amber-400 bg-amber-500/15 text-amber-200 font-bold'
+                  : isDone
+                    ? 'border-emerald-500/40 bg-emerald-950/30 text-emerald-300'
+                    : 'border-zinc-800 bg-zinc-950/60 text-zinc-500'
+              }`}
+            >
+              R{r} {isDone ? '✓' : isCurrent ? '●' : ''}
+            </button>
+          );
+        })}
+
         <button
           type="button"
           onClick={() => setExpandedRound((v) => !v)}
-          className="flex w-full items-center justify-between rounded-lg border border-zinc-800 bg-zinc-950/70 px-3 py-2 font-mono text-xs text-zinc-300 hover:border-zinc-700 cursor-pointer"
+          className="ml-auto rounded border border-zinc-800 bg-zinc-950/70 px-2.5 py-1 text-zinc-400 hover:text-zinc-200 cursor-pointer"
         >
-          <span>
-            ROUND {baseRound} MATCHES ({completedInRound.length}/{currentMatches.length} LOCKED)
-          </span>
-          <span className="text-[11px] text-zinc-400">{expandedRound ? 'HIDE ▲' : 'EXPAND ▼'}</span>
+          {expandedRound ? 'HIDE MATCHES ▲' : 'SHOW MATCHES ▼'}
         </button>
+      </div>
 
-        {expandedRound && (
-          <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+      {/* Active Round Match Lock Toggles */}
+      {expandedRound && activeState.round <= 5 && (
+        <div className="mt-2.5">
+          <div className="mb-1.5 flex items-center justify-between font-mono text-[11px] text-zinc-400">
+            <span>
+              ROUND {activeState.round} PAIRINGS ({lockedInActive}/{currentMatches.length} LOCKED)
+            </span>
+            {selectedRound < activeState.round && (
+              <span className="text-emerald-400">
+                R{selectedRound} complete — showing live R{activeState.round}
+              </span>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {currentMatches.map((m) => {
               const teamA = teamById.get(m.teamAId);
               const teamB = teamById.get(m.teamBId);
@@ -136,7 +168,7 @@ export function LiveTrackerPanel({
 
               const matchKey = `${m.teamAId}::${m.teamBId}`;
               const lockedWinner =
-                lockedWinners[matchKey] ?? lockedWinners[`${m.teamBId}::${m.teamAId}`];
+                activeRoundLocks[matchKey] ?? activeRoundLocks[`${m.teamBId}::${m.teamAId}`];
 
               return (
                 <div
@@ -147,6 +179,7 @@ export function LiveTrackerPanel({
                     type="button"
                     onClick={() =>
                       onToggleMatchWinner(
+                        activeState.round,
                         matchKey,
                         lockedWinner === teamA.id ? undefined : teamA.id,
                       )
@@ -170,6 +203,7 @@ export function LiveTrackerPanel({
                     type="button"
                     onClick={() =>
                       onToggleMatchWinner(
+                        activeState.round,
                         matchKey,
                         lockedWinner === teamB.id ? undefined : teamB.id,
                       )
@@ -188,22 +222,18 @@ export function LiveTrackerPanel({
               );
             })}
           </div>
-        )}
+        </div>
+      )}
 
-        {previewAdvancedState && (
-          <div className="mt-2 rounded-lg border border-emerald-500/30 bg-emerald-950/20 px-3 py-1.5 font-mono text-[11px] text-emerald-300">
-            All Round {baseRound} matches locked — ready for Round {previewAdvancedState.round} pairing tree.
-          </div>
-        )}
-      </div>
-
+      {/* Rooting Guide Impact List */}
       <div className="mt-3">
         <div className="mb-1.5 font-mono text-[11px] tracking-wider text-zinc-400 uppercase">
-          Pass-Rate Swing Leaderboard
+          Round {Math.min(5, activeState.round)} Pass-Rate Swing Leaderboard
         </div>
         {!rootingGuide || rootingGuide.length === 0 ? (
           <div className="rounded-lg border border-dashed border-zinc-800 p-3 text-center font-mono text-xs text-zinc-500">
-            Click &ldquo;WHO TO ROOT FOR&rdquo; to rank unplayed matches by Pick&apos;Em pass impact.
+            Click &ldquo;WHO TO ROOT FOR&rdquo; to rank Round {Math.min(5, activeState.round)}{' '}
+            matches by Pick&apos;Em pass impact.
           </div>
         ) : (
           <div className="flex flex-col gap-1.5 max-h-64 overflow-y-auto pr-1">

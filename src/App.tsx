@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { PGL_SINGAPORE_2026_STAGE3 } from './data/presets';
+import { buildTeamProfilesFromImport } from './data/vrsImporter';
 import { DEFAULT_ENGINE_CONFIG, type PartialEngineConfig } from './engine/config';
+import { resolveLiveSwissProgression } from './engine/liveState';
 import type { RootingMatchImpact } from './engine/optimizer';
 import type { PickEmCard, TeamProfile } from './engine/types';
 import { CoinopWorkerClient } from './workers/simClient';
@@ -9,6 +11,7 @@ import { PickEmBoard } from './components/PickEmBoard';
 import { LiveTrackerPanel } from './components/LiveTrackerPanel';
 import { OddsAndGutPanel } from './components/OddsAndGutPanel';
 import { EngineConfigDrawer } from './components/EngineConfigDrawer';
+import { VrsImportModal } from './components/VrsImportModal';
 
 const PRESET = PGL_SINGAPORE_2026_STAGE3;
 
@@ -25,15 +28,17 @@ export function App() {
   const [seed, setSeed] = useState<number>(20261203);
   const [engineConfig, setEngineConfig] = useState<PartialEngineConfig>({});
   const [configOpen, setConfigOpen] = useState<boolean>(false);
+  const [importOpen, setImportOpen] = useState<boolean>(false);
 
-  const [lockedWinners, setLockedWinners] = useState<Record<string, string>>({});
+  const [completedByRound, setCompletedByRound] = useState<
+    Record<number, Record<string, string>>
+  >({});
   const [snapshot, setSnapshot] = useState<SimulationSnapshot | null>(null);
   const [rootingGuide, setRootingGuide] = useState<RootingMatchImpact[] | null>(null);
   const [isSimulating, setIsSimulating] = useState<boolean>(false);
   const [isComputingRooting, setIsComputingRooting] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
-  // Lazily instantiate Web Worker once
   if (!clientRef.current) {
     clientRef.current = new CoinopWorkerClient();
   }
@@ -44,6 +49,41 @@ export function App() {
       clientRef.current = null;
     };
   }, []);
+
+  // Auto-load tournament JSON (VRS ratings, map W-L records, and any synced live rounds)
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`${import.meta.env.BASE_URL}tournaments/pgl-singapore-2026-stage3.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (cancelled || !data?.teams) return;
+        const hydrated = buildTeamProfilesFromImport(data.teams, PRESET.teams, engineConfig);
+        setTeams(hydrated);
+
+        if (data.completedRounds && typeof data.completedRounds === 'object') {
+          const parsedRounds: Record<number, Record<string, string>> = {};
+          for (const [rKey, matches] of Object.entries(data.completedRounds)) {
+            const rNum = Number(rKey);
+            if (Number.isInteger(rNum) && matches && typeof matches === 'object') {
+              parsedRounds[rNum] = matches as Record<string, string>;
+            }
+          }
+          setCompletedByRound(parsedRounds);
+        }
+      })
+      .catch(() => {
+        // Offline / missing file: keep bundled PRESET fallback
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const progression = useMemo(
+    () => resolveLiveSwissProgression(teams, PRESET.formatConfig, completedByRound),
+    [teams, completedByRound],
+  );
 
   const triggerFullSimulation = useCallback(
     async (targetCard: PickEmCard) => {
@@ -61,8 +101,11 @@ export function App() {
           formShockStdDev,
           seed,
           activeCard: targetCard,
+          initialState: progression.activeState,
           lockedCurrentRoundWinners:
-            Object.keys(lockedWinners).length > 0 ? lockedWinners : undefined,
+            Object.keys(progression.activeRoundLocks).length > 0
+              ? progression.activeRoundLocks
+              : undefined,
           engineConfig,
         });
         setSnapshot(res);
@@ -72,16 +115,14 @@ export function App() {
         setIsSimulating(false);
       }
     },
-    [teams, numSims, formShockStdDev, seed, lockedWinners, engineConfig],
+    [teams, numSims, formShockStdDev, seed, progression, engineConfig],
   );
 
-  // Run initial & parameter-change simulations off-thread
   useEffect(() => {
     void triggerFullSimulation(card);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [teams, numSims, formShockStdDev, seed, lockedWinners, engineConfig]);
+  }, [teams, numSims, formShockStdDev, seed, progression, engineConfig]);
 
-  // Fast (<1ms) card re-evaluation when user edits slots without changing sim parameters
   const handleCardChange = async (nextCard: PickEmCard) => {
     setCard(nextCard);
     setRootingGuide(null);
@@ -95,6 +136,7 @@ export function App() {
     try {
       const evalRes = await client.evaluateCard({
         card: nextCard,
+        currentState: progression.activeState,
         formatConfig: PRESET.formatConfig,
         engineConfig,
       });
@@ -123,22 +165,7 @@ export function App() {
       const impacts = await client.computeRooting({
         card,
         teams,
-        currentState: {
-          round: 1,
-          teams: Object.fromEntries(
-            teams.map((t) => [
-              t.id,
-              {
-                id: t.id,
-                initialSeed: t.initialSeed,
-                wins: 0,
-                losses: 0,
-                opponents: [],
-              },
-            ]),
-          ),
-          matches: [],
-        },
+        currentState: progression.activeState,
         mapPool: PRESET.mapPool,
         formatConfig: PRESET.formatConfig,
         model: activeModel,
@@ -146,7 +173,9 @@ export function App() {
         formShockStdDev,
         seed: seed + 77,
         lockedCurrentRoundWinners:
-          Object.keys(lockedWinners).length > 0 ? lockedWinners : undefined,
+          Object.keys(progression.activeRoundLocks).length > 0
+            ? progression.activeRoundLocks
+            : undefined,
         engineConfig,
       });
       setRootingGuide(impacts);
@@ -167,11 +196,21 @@ export function App() {
     setRootingGuide(null);
   };
 
-  const handleToggleMatchWinner = (matchKey: string, winnerId: string | undefined) => {
-    setLockedWinners((prev) => {
-      const next = { ...prev };
-      if (!winnerId) delete next[matchKey];
-      else next[matchKey] = winnerId;
+  const handleToggleMatchWinner = (
+    round: number,
+    matchKey: string,
+    winnerId: string | undefined,
+  ) => {
+    setCompletedByRound((prev) => {
+      const roundMap = { ...(prev[round] ?? {}) };
+      if (!winnerId) delete roundMap[matchKey];
+      else roundMap[matchKey] = winnerId;
+
+      const next: Record<number, Record<string, string>> = { ...prev, [round]: roundMap };
+      // Clear downstream rounds since upstream pairings may change
+      for (let r = round + 1; r <= 5; r++) {
+        delete next[r];
+      }
       return next;
     });
     setRootingGuide(null);
@@ -179,7 +218,7 @@ export function App() {
 
   const handleApplyLiveRound1Snapshot = () => {
     if (PRESET.liveRound1Winners) {
-      setLockedWinners({ ...PRESET.liveRound1Winners });
+      setCompletedByRound({ 1: { ...PRESET.liveRound1Winners } });
       setRootingGuide(null);
     }
   };
@@ -196,7 +235,6 @@ export function App() {
 
   return (
     <div className="min-h-screen text-zinc-100 pb-12">
-      {/* Top Arcade-Tactical Bar */}
       <header className="sticky top-0 z-20 border-b border-zinc-800/90 bg-[#090c10]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-3">
@@ -226,7 +264,6 @@ export function App() {
             </div>
           </div>
 
-          {/* Simulation Controls */}
           <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
             <div className="flex rounded-lg border border-zinc-800 bg-zinc-950 p-0.5">
               {(['fundamental', 'market'] as const).map((m) => (
@@ -267,6 +304,14 @@ export function App() {
 
             <button
               type="button"
+              onClick={() => setImportOpen(true)}
+              className="rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-[11px] font-semibold text-zinc-300 hover:border-zinc-500 transition cursor-pointer"
+            >
+              📥 IMPORT VRS
+            </button>
+
+            <button
+              type="button"
               onClick={() => setConfigOpen((v) => !v)}
               className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition cursor-pointer ${
                 configOpen
@@ -286,6 +331,18 @@ export function App() {
             ENGINE ERROR: {errorMsg}
           </div>
         )}
+
+        <VrsImportModal
+          open={importOpen}
+          currentTeams={teams}
+          engineConfig={engineConfig}
+          onClose={() => setImportOpen(false)}
+          onApplyTeams={(nextTeams) => {
+            setTeams(nextTeams);
+            setCompletedByRound({});
+            setRootingGuide(null);
+          }}
+        />
 
         <EngineConfigDrawer
           open={configOpen}
@@ -334,15 +391,15 @@ export function App() {
             <LiveTrackerPanel
               teams={teams}
               formatConfig={PRESET.formatConfig}
-              baseRound={1}
-              lockedWinners={lockedWinners}
+              activeState={progression.activeState}
+              completedByRound={completedByRound}
               hasPresetLiveRound1={Boolean(PRESET.liveRound1Winners)}
               rootingGuide={rootingGuide}
               isComputingRooting={isComputingRooting}
               onToggleMatchWinner={handleToggleMatchWinner}
               onApplyLiveRound1Snapshot={handleApplyLiveRound1Snapshot}
-              onClearLocks={() => {
-                setLockedWinners({});
+              onClearAllLocks={() => {
+                setCompletedByRound({});
                 setRootingGuide(null);
               }}
               onComputeRooting={handleComputeRooting}
