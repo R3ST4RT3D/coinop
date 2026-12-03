@@ -1,14 +1,4 @@
-export type MapName =
-  | 'Ancient'
-  | 'Anubis'
-  | 'Cache'
-  | 'Dust2'
-  | 'Inferno'
-  | 'Mirage'
-  | 'Nuke'
-  | 'Overpass'
-  | 'Train'
-  | 'Vertigo';
+export type MapName = string;
 
 export type MatchFormat = 'bo1' | 'bo3' | 'bo5';
 
@@ -59,22 +49,30 @@ export const DEFAULT_MAP_POOL: readonly MapName[] = [
   'Nuke',
 ] as const;
 
+export interface MapRecord {
+  wins: number;
+  losses: number;
+}
+
 export interface TeamBadge {
-  tag: string;       // 3-4 letter code, e.g. "FUR", "VIT"
-  primary: string;   // Hex color for zero-copyright geometric badge
-  accent: string;    // Secondary hex color
+  tag: string;
+  primary: string;
+  accent: string;
 }
 
 export interface TeamProfile {
   id: string;
   name: string;
   badge: TeamBadge;
-  initialSeed: number;                     // 1..16 within the stage
-  marketRating: number;                    // Model M Elo-equivalent rating
-  fundamentalRating: number;               // Model F Elo-equivalent rating
-  standInPenalty?: number;                 // Optional Elo penalty (positive = weaker)
-  formOffset?: number;                     // User "Gut-Check" slider adjustment
-  mapOffsets: Partial<Record<MapName, number>>; // Relative map strength (+/- Elo)
+  initialSeed: number;
+  marketRating: number;
+  fundamentalRating: number;
+  standInPenalty?: number;
+  formOffset?: number;
+  /** Optional explicit Elo map offsets; if omitted, derived from mapRecords */
+  mapOffsets: Partial<Record<MapName, number>>;
+  /** Optional raw W-L map records (e.g. last 3 months) for data-driven map strength */
+  mapRecords?: Partial<Record<MapName, MapRecord>>;
 }
 
 export interface SwissTeamState {
@@ -82,20 +80,20 @@ export interface SwissTeamState {
   initialSeed: number;
   wins: number;
   losses: number;
-  opponents: string[]; // Team IDs already played in this stage
+  opponents: string[];
 }
 
 export interface SwissMatch {
   round: number;
   pool: PoolKey;
   format: MatchFormat;
-  teamAId: string; // Higher seed going into the match
-  teamBId: string; // Lower seed going into the match
+  teamAId: string;
+  teamBId: string;
   winnerId?: string;
 }
 
 export interface SwissState {
-  round: number; // 1..5 (6 once stage is complete)
+  round: number;
   teams: Record<string, SwissTeamState>;
   matches: SwissMatch[];
 }
@@ -105,7 +103,7 @@ export interface VetoStep {
   teamId: string | null;
   action: 'ban' | 'pick' | 'decider';
   map: MapName;
-  teamAWinProb: number; // Higher-seed win probability on this map
+  teamAWinProb: number;
 }
 
 export interface VetoResult {
@@ -120,7 +118,7 @@ export interface VetoResult {
 }
 
 export interface PickEmCard {
-  threeZero: [string, string];
-  advance: [string, string, string, string, string, string];
-  zeroThree: [string, string];
+  threeZero: string[];
+  advance: string[];
+  zeroThree: string[];
 }

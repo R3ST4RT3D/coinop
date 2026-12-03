@@ -1,3 +1,4 @@
+import { resolveEngineConfig, type PartialEngineConfig } from './config';
 import type { MapName, MatchFormat, TeamProfile } from './types';
 import { simulateVeto } from './veto';
 
@@ -27,10 +28,10 @@ export interface PlayoffPickEmCard {
 
 export interface PlayoffPickEmEvaluation {
   card: PlayoffPickEmCard;
-  qfPassProb: number;          // P(>= 2 correct QF winners)
-  sfPassProb: number;          // P(>= 1 correct SF winner)
-  champPassProb: number;       // P(correct Major Champion)
-  diamondSweepProb: number;    // P(all 3 playoff coin challenges pass)
+  qfPassProb: number;
+  sfPassProb: number;
+  champPassProb: number;
+  diamondSweepProb: number;
   expectedChallengesPassed: number;
 }
 
@@ -43,14 +44,14 @@ export interface PlayoffSimulationResult {
 
 export interface SolvePlayoffsOptions {
   model?: 'market' | 'fundamental';
-  grandFinalFormat?: MatchFormat; // Major playoffs use BO3 QFs/SFs and BO5 (or BO3) GF
+  grandFinalFormat?: MatchFormat;
   lockedWinners?: Partial<Record<PlayoffMatchId, string>>;
+  config?: PartialEngineConfig;
 }
 
 /**
  * Exact 128-state (2^7) Valve Major Playoff bracket solver.
  * Seed order must be length 8: [Seed 1 .. Seed 8].
- * Bracket layout:
  *   Top half:    QF1 (1v8) vs QF2 (4v5) -> SF1
  *   Bottom half: QF3 (2v7) vs QF4 (3v6) -> SF2
  *   Grand Final: SF1 vs SF2 -> GF
@@ -64,18 +65,19 @@ export function solvePlayoffs(
     throw new Error(`Major playoffs require exactly 8 seeded teams, got ${seededTeams.length}`);
   }
 
+  const cfg = resolveEngineConfig(options?.config);
   const model = options?.model ?? 'fundamental';
-  const grandFinalFormat = options?.grandFinalFormat ?? 'bo5';
+  const qfFormat = cfg.playoffs.qfFormat;
+  const sfFormat = cfg.playoffs.sfFormat;
+  const grandFinalFormat = options?.grandFinalFormat ?? cfg.playoffs.grandFinalFormat;
   const locked = options?.lockedWinners ?? {};
 
-  // Cache pairwise win probabilities P(teamIdxA beats teamIdxB | format)
   const probCache = new Map<string, number>();
   const getWinProb = (idxA: number, idxB: number, format: MatchFormat): number => {
     const key = `${idxA}:${idxB}:${format}`;
     const cached = probCache.get(key);
     if (cached !== undefined) return cached;
 
-    // Lower bracket index is the higher seed for Valve veto priority
     const higherIdx = idxA < idxB ? idxA : idxB;
     const lowerIdx = idxA < idxB ? idxB : idxA;
     const veto = simulateVeto(
@@ -83,7 +85,7 @@ export function solvePlayoffs(
       seededTeams[lowerIdx],
       mapPool,
       format,
-      { model },
+      { model, config: cfg },
     );
     const pHigher = veto.seriesWinProbForHigherSeed;
     const pA = idxA === higherIdx ? pHigher : 1 - pHigher;
@@ -126,27 +128,27 @@ export function solvePlayoffs(
   for (let mask = 0; mask < 128; mask++) {
     let prob = 1;
 
-    const qf1 = resolveMatch('QF1', 0, 7, (mask >> 0) & 1, 'bo3');
+    const qf1 = resolveMatch('QF1', 0, 7, (mask >> 0) & 1, qfFormat);
     prob *= qf1.factor;
     if (prob === 0) continue;
 
-    const qf2 = resolveMatch('QF2', 3, 4, (mask >> 1) & 1, 'bo3');
+    const qf2 = resolveMatch('QF2', 3, 4, (mask >> 1) & 1, qfFormat);
     prob *= qf2.factor;
     if (prob === 0) continue;
 
-    const qf3 = resolveMatch('QF3', 1, 6, (mask >> 2) & 1, 'bo3');
+    const qf3 = resolveMatch('QF3', 1, 6, (mask >> 2) & 1, qfFormat);
     prob *= qf3.factor;
     if (prob === 0) continue;
 
-    const qf4 = resolveMatch('QF4', 2, 5, (mask >> 3) & 1, 'bo3');
+    const qf4 = resolveMatch('QF4', 2, 5, (mask >> 3) & 1, qfFormat);
     prob *= qf4.factor;
     if (prob === 0) continue;
 
-    const sf1 = resolveMatch('SF1', qf1.winnerIdx, qf2.winnerIdx, (mask >> 4) & 1, 'bo3');
+    const sf1 = resolveMatch('SF1', qf1.winnerIdx, qf2.winnerIdx, (mask >> 4) & 1, sfFormat);
     prob *= sf1.factor;
     if (prob === 0) continue;
 
-    const sf2 = resolveMatch('SF2', qf3.winnerIdx, qf4.winnerIdx, (mask >> 5) & 1, 'bo3');
+    const sf2 = resolveMatch('SF2', qf3.winnerIdx, qf4.winnerIdx, (mask >> 5) & 1, sfFormat);
     prob *= sf2.factor;
     if (prob === 0) continue;
 
@@ -193,7 +195,7 @@ export function solvePlayoffs(
     };
   }
 
-  const optimalPickEm = optimizePlayoffPickEm(outcomes);
+  const optimalPickEm = optimizePlayoffPickEm(outcomes, cfg);
 
   return {
     seededTeamIds: seededTeams.map((t) => t.id),
@@ -203,13 +205,12 @@ export function solvePlayoffs(
   };
 }
 
-/**
- * Evaluates a Playoff Pick'Em card against exact 128-state outcomes.
- */
 export function evaluatePlayoffPickEm(
   card: PlayoffPickEmCard,
   outcomes: readonly PlayoffOutcome[],
+  config?: PartialEngineConfig,
 ): PlayoffPickEmEvaluation {
+  const cfg = resolveEngineConfig(config);
   let qfPassProb = 0;
   let sfPassProb = 0;
   let champPassProb = 0;
@@ -226,8 +227,8 @@ export function evaluatePlayoffPickEm(
       if (card.sfWinners[i] === out.sfWinners[i]) sfHits++;
     }
 
-    const qfOk = qfHits >= 2;
-    const sfOk = sfHits >= 1;
+    const qfOk = qfHits >= cfg.playoffs.qfPassThreshold;
+    const sfOk = sfHits >= cfg.playoffs.sfPassThreshold;
     const champOk = card.champion === out.champion;
 
     if (qfOk) qfPassProb += out.prob;
@@ -246,13 +247,9 @@ export function evaluatePlayoffPickEm(
   };
 }
 
-/**
- * Finds the exact optimal valid Playoff Pick'Em card across all reachable
- * bracket outcomes by maximizing Diamond sweep probability (tie-breaking on
- * expected playoff challenges passed).
- */
 export function optimizePlayoffPickEm(
   outcomes: readonly PlayoffOutcome[],
+  config?: PartialEngineConfig,
 ): PlayoffPickEmEvaluation {
   let best: PlayoffPickEmEvaluation | null = null;
 
@@ -262,7 +259,7 @@ export function optimizePlayoffPickEm(
       sfWinners: [...candidate.sfWinners] as [string, string],
       champion: candidate.champion,
     };
-    const evalResult = evaluatePlayoffPickEm(card, outcomes);
+    const evalResult = evaluatePlayoffPickEm(card, outcomes, config);
 
     if (
       best === null ||
@@ -275,7 +272,7 @@ export function optimizePlayoffPickEm(
   }
 
   if (best === null) {
-    throw new Error('Cannot optimize Playoff Pick\'Em with zero outcomes');
+    throw new Error("Cannot optimize Playoff Pick'Em with zero outcomes");
   }
   return best;
 }
