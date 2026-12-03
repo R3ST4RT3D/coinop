@@ -9,7 +9,9 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "sync:vrs": "node scripts/sync-vrs.mjs",
+    "sync:live": "node scripts/sync-live.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
