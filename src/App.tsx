@@ -4,7 +4,8 @@ import { buildTeamProfilesFromImport } from './data/vrsImporter';
 import { DEFAULT_ENGINE_CONFIG, type PartialEngineConfig } from './engine/config';
 import { resolveLiveSwissProgression } from './engine/liveState';
 import type { RootingMatchImpact } from './engine/optimizer';
-import type { PickEmCard, TeamProfile } from './engine/types';
+import type { PlayoffMatchId, PlayoffSimulationResult } from './engine/playoffs';
+import type { MatchFormat, PickEmCard, TeamProfile } from './engine/types';
 import { CoinopWorkerClient } from './workers/simClient';
 import type { SimulationSnapshot } from './workers/protocol';
 import { PickEmBoard } from './components/PickEmBoard';
@@ -12,6 +13,7 @@ import { LiveTrackerPanel } from './components/LiveTrackerPanel';
 import { OddsAndGutPanel } from './components/OddsAndGutPanel';
 import { EngineConfigDrawer } from './components/EngineConfigDrawer';
 import { VrsImportModal } from './components/VrsImportModal';
+import { PlayoffBracketPanel } from './components/PlayoffBracketPanel';
 
 const PRESET = PGL_SINGAPORE_2026_STAGE3;
 
@@ -38,6 +40,12 @@ export function App() {
   const [isSimulating, setIsSimulating] = useState<boolean>(false);
   const [isComputingRooting, setIsComputingRooting] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const [activeTab, setActiveTab] = useState<'swiss' | 'playoffs'>('swiss');
+  const [grandFinalFormat, setGrandFinalFormat] = useState<MatchFormat>('bo3');
+  const [playoffLocks, setPlayoffLocks] = useState<Partial<Record<PlayoffMatchId, string>>>({});
+  const [playoffResult, setPlayoffResult] = useState<PlayoffSimulationResult | null>(null);
+  const [isSolvingPlayoffs, setIsSolvingPlayoffs] = useState<boolean>(false);
 
   if (!clientRef.current) {
     clientRef.current = new CoinopWorkerClient();
@@ -207,7 +215,6 @@ export function App() {
       else roundMap[matchKey] = winnerId;
 
       const next: Record<number, Record<string, string>> = { ...prev, [round]: roundMap };
-      // Clear downstream rounds since upstream pairings may change
       for (let r = round + 1; r <= 5; r++) {
         delete next[r];
       }
@@ -232,6 +239,67 @@ export function App() {
       : activeModel === 'fundamental'
         ? snapshot.fundamentalOdds
         : snapshot.marketOdds;
+
+  const playoffSeededTeams = useMemo(() => {
+    const sorted = [...teams].sort((a, b) => {
+      if (!activeOdds) return a.initialSeed - b.initialSeed;
+      const qa = activeOdds[a.id]?.qualify ?? 0;
+      const qb = activeOdds[b.id]?.qualify ?? 0;
+      if (Math.abs(qb - qa) > 1e-4) return qb - qa;
+      return (activeOdds[b.id]?.threeZero ?? 0) - (activeOdds[a.id]?.threeZero ?? 0);
+    });
+    return sorted.slice(0, 8);
+  }, [teams, activeOdds]);
+
+  useEffect(() => {
+    if (activeTab !== 'playoffs' || playoffSeededTeams.length !== 8) return;
+    const client = clientRef.current;
+    if (!client) return;
+
+    let cancelled = false;
+    setIsSolvingPlayoffs(true);
+    client
+      .solvePlayoffs({
+        seededTeams: playoffSeededTeams,
+        mapPool: PRESET.mapPool,
+        model: activeModel,
+        grandFinalFormat,
+        lockedWinners: Object.keys(playoffLocks).length > 0 ? playoffLocks : undefined,
+        engineConfig,
+      })
+      .then((res) => {
+        if (!cancelled) setPlayoffResult(res);
+      })
+      .catch((err) => {
+        if (!cancelled) setErrorMsg(err instanceof Error ? err.message : String(err));
+      })
+      .finally(() => {
+        if (!cancelled) setIsSolvingPlayoffs(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [activeTab, playoffSeededTeams, activeModel, grandFinalFormat, playoffLocks, engineConfig]);
+
+  const handleTogglePlayoffLock = (matchId: PlayoffMatchId, teamId: string | undefined) => {
+    setPlayoffLocks((prev) => {
+      const next = { ...prev };
+      if (!teamId) delete next[matchId];
+      else next[matchId] = teamId;
+
+      if (matchId === 'QF1' || matchId === 'QF2') {
+        delete next.SF1;
+        delete next.GF;
+      } else if (matchId === 'QF3' || matchId === 'QF4') {
+        delete next.SF2;
+        delete next.GF;
+      } else if (matchId === 'SF1' || matchId === 'SF2') {
+        delete next.GF;
+      }
+      return next;
+    });
+  };
 
   return (
     <div className="min-h-screen text-zinc-100 pb-12">
@@ -340,6 +408,7 @@ export function App() {
           onApplyTeams={(nextTeams) => {
             setTeams(nextTeams);
             setCompletedByRound({});
+            setPlayoffLocks({});
             setRootingGuide(null);
           }}
         />
@@ -363,49 +432,91 @@ export function App() {
           }}
         />
 
-        <PickEmBoard
-          teams={teams}
-          card={card}
-          evalFundamental={snapshot?.activeCardFundamental ?? null}
-          evalMarket={snapshot?.activeCardMarket ?? null}
-          collisions={snapshot?.activeCardCollisions ?? null}
-          optFundamental={snapshot?.optimalPassRateFundamental ?? null}
-          optMarket={snapshot?.optimalPassRateMarket ?? null}
-          optMinimax={snapshot?.optimalMinimax ?? null}
-          passThreshold={passThreshold}
-          onChangeCard={handleCardChange}
-        />
-
-        <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-          <div className="xl:col-span-7">
-            <OddsAndGutPanel
-              teams={teams}
-              odds={activeOdds}
-              activeModel={activeModel}
-              onChangeFormOffset={handleChangeFormOffset}
-              onResetGutChecks={handleResetGutChecks}
-            />
-          </div>
-
-          <div className="xl:col-span-5">
-            <LiveTrackerPanel
-              teams={teams}
-              formatConfig={PRESET.formatConfig}
-              activeState={progression.activeState}
-              completedByRound={completedByRound}
-              hasPresetLiveRound1={Boolean(PRESET.liveRound1Winners)}
-              rootingGuide={rootingGuide}
-              isComputingRooting={isComputingRooting}
-              onToggleMatchWinner={handleToggleMatchWinner}
-              onApplyLiveRound1Snapshot={handleApplyLiveRound1Snapshot}
-              onClearAllLocks={() => {
-                setCompletedByRound({});
-                setRootingGuide(null);
-              }}
-              onComputeRooting={handleComputeRooting}
-            />
-          </div>
+        {/* Stage Switcher Tabs */}
+        <div className="flex items-center gap-2 font-mono text-xs">
+          <button
+            type="button"
+            onClick={() => setActiveTab('swiss')}
+            className={`rounded-lg border px-3.5 py-2 font-bold uppercase transition cursor-pointer ${
+              activeTab === 'swiss'
+                ? 'border-amber-400 bg-amber-500/15 text-amber-200'
+                : 'border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:text-zinc-200'
+            }`}
+          >
+            Stage 3 · Swiss (16 Teams)
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('playoffs')}
+            className={`rounded-lg border px-3.5 py-2 font-bold uppercase transition cursor-pointer ${
+              activeTab === 'playoffs'
+                ? 'border-cyan-400 bg-cyan-500/15 text-cyan-200'
+                : 'border-zinc-800 bg-zinc-950/70 text-zinc-400 hover:text-zinc-200'
+            }`}
+          >
+            Stage 4 · Playoffs (128-State Exact)
+          </button>
         </div>
+
+        {activeTab === 'playoffs' ? (
+          <PlayoffBracketPanel
+            seededTeams={playoffSeededTeams}
+            result={playoffResult}
+            grandFinalFormat={grandFinalFormat}
+            lockedWinners={playoffLocks}
+            activeModel={activeModel}
+            isSolving={isSolvingPlayoffs}
+            onChangeGrandFinalFormat={setGrandFinalFormat}
+            onToggleLock={handleTogglePlayoffLock}
+            onClearLocks={() => setPlayoffLocks({})}
+          />
+        ) : (
+          <>
+            <PickEmBoard
+              teams={teams}
+              card={card}
+              evalFundamental={snapshot?.activeCardFundamental ?? null}
+              evalMarket={snapshot?.activeCardMarket ?? null}
+              collisions={snapshot?.activeCardCollisions ?? null}
+              optFundamental={snapshot?.optimalPassRateFundamental ?? null}
+              optMarket={snapshot?.optimalPassRateMarket ?? null}
+              optMinimax={snapshot?.optimalMinimax ?? null}
+              passThreshold={passThreshold}
+              onChangeCard={handleCardChange}
+            />
+
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
+              <div className="xl:col-span-7">
+                <OddsAndGutPanel
+                  teams={teams}
+                  odds={activeOdds}
+                  activeModel={activeModel}
+                  onChangeFormOffset={handleChangeFormOffset}
+                  onResetGutChecks={handleResetGutChecks}
+                />
+              </div>
+
+              <div className="xl:col-span-5">
+                <LiveTrackerPanel
+                  teams={teams}
+                  formatConfig={PRESET.formatConfig}
+                  activeState={progression.activeState}
+                  completedByRound={completedByRound}
+                  hasPresetLiveRound1={Boolean(PRESET.liveRound1Winners)}
+                  rootingGuide={rootingGuide}
+                  isComputingRooting={isComputingRooting}
+                  onToggleMatchWinner={handleToggleMatchWinner}
+                  onApplyLiveRound1Snapshot={handleApplyLiveRound1Snapshot}
+                  onClearAllLocks={() => {
+                    setCompletedByRound({});
+                    setRootingGuide(null);
+                  }}
+                  onComputeRooting={handleComputeRooting}
+                />
+              </div>
+            </div>
+          </>
+        )}
       </main>
     </div>
   );
