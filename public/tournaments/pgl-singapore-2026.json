@@ -2,7 +2,7 @@
   "id": "pgl-singapore-2026",
   "name": "PGL Major Singapore 2026",
   "version": 2,
-  "lastUpdated": "2026-12-07T13:25:16.296Z",
+  "lastUpdated": "2026-12-07T14:06:00.991Z",
   "activeWindow": {
     "startDate": "2026-11-24",
     "endDate": "2026-12-13"
@@ -17,176 +17,32 @@
     }
   },
   "teams": {
-    "g2": {
-      "id": "g2",
-      "name": "G2",
-      "shortName": "G2",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/3210/5995.png",
-      "preMajorVrs": 1616,
-      "vrsRank": 11,
-      "entryStage": "stage2"
-    },
-    "natus-vincere-cs-go": {
-      "id": "natus-vincere-cs-go",
-      "name": "Natus Vincere",
-      "shortName": "NAVI",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/3216/1022px_natus_vincere_2021_lightmode.png",
-      "preMajorVrs": 1589,
-      "vrsRank": 13,
-      "entryStage": "stage2"
-    },
-    "nip": {
-      "id": "nip",
-      "name": "NIP",
-      "shortName": "NIP",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/3218/600px_ninjas_in_pyjamas_2021_lightmode.png",
-      "preMajorVrs": 1564,
-      "vrsRank": 15,
+    "9z": {
+      "id": "9z",
+      "name": "9z",
+      "shortName": "9Z",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/126709/9z_team_2024_lightmode.png",
+      "preMajorVrs": 1490,
+      "vrsRank": 24,
       "entryStage": "stage1"
     },
-    "vitality-cs-go": {
-      "id": "vitality-cs-go",
-      "name": "Vitality",
-      "shortName": "VIT",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/3455/team_vitalitylogo_square.png",
-      "preMajorVrs": 1922,
-      "vrsRank": 2,
-      "entryStage": "stage3"
-    },
-    "spirit": {
-      "id": "spirit",
-      "name": "Spirit",
-      "shortName": "TS",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/124523/153px_team_spirit_2022_lightmode.png",
-      "preMajorVrs": 1842,
-      "vrsRank": 5,
-      "entryStage": "stage3"
-    },
-    "furia": {
-      "id": "furia",
-      "name": "FURIA",
-      "shortName": "FURIA",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/124530/8297.png",
-      "preMajorVrs": 1912,
-      "vrsRank": 3,
-      "entryStage": "stage3"
-    },
-    "fut-esports-cs-go": {
-      "id": "fut-esports-cs-go",
-      "name": "FUT Esports",
-      "shortName": "FUT",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/136955/fut_esportslogo_square.png",
-      "preMajorVrs": 1721,
-      "vrsRank": 8,
-      "entryStage": "stage2"
-    },
-    "the-one": {
-      "id": "the-one",
-      "name": "THE ONE",
-      "shortName": "ONE",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/139563/456px_the_one_lightmode.png",
-      "preMajorVrs": 530,
-      "vrsRank": 318,
-      "entryStage": "stage2"
-    },
-    "astralis": {
-      "id": "astralis",
-      "name": "Astralis",
-      "shortName": "AST",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/3209/ASTRALIS.png",
-      "preMajorVrs": 1572,
-      "vrsRank": 14,
-      "entryStage": "stage2"
-    },
-    "mousesports-cs-go": {
-      "id": "mousesports-cs-go",
-      "name": "MOUZ",
-      "shortName": "MOUZ",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/3240/208px_mouz_2021_allmode.png",
-      "preMajorVrs": 1960,
-      "vrsRank": 1,
-      "entryStage": "stage3"
-    },
-    "nemiga": {
-      "id": "nemiga",
-      "name": "Nemiga",
-      "shortName": "NEMI",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/124522/NEMIGA.png",
-      "preMajorVrs": 1650,
-      "vrsRank": 10,
-      "entryStage": "stage2"
-    },
-    "100-thieves-cs-go": {
-      "id": "100-thieves-cs-go",
-      "name": "100 Thieves",
-      "shortName": "100T",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/126452/8474.png",
-      "preMajorVrs": 1511,
-      "vrsRank": 23,
+    "lynn-vision": {
+      "id": "lynn-vision",
+      "name": "Lynn Vision",
+      "shortName": "LVG",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/126439/800px_lynn_vision_gaming_2024_allmode.png",
+      "preMajorVrs": 1267,
+      "vrsRank": 56,
       "entryStage": "stage1"
     },
-    "falcons-esports": {
-      "id": "falcons-esports",
-      "name": "Team Falcons",
-      "shortName": "FAL",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/130564/team_falconslogo_square.png",
-      "preMajorVrs": 1764,
-      "vrsRank": 7,
-      "entryStage": "stage3"
-    },
-    "aurora-gaming": {
-      "id": "aurora-gaming",
-      "name": "Aurora Gaming",
-      "shortName": "AUR",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/131505/600px_aurora_gaming_2025_allmode.png",
-      "preMajorVrs": 1860,
-      "vrsRank": 4,
-      "entryStage": "stage3"
-    },
-    "legacy-48cb0f61-07e7-4b0d-85a0-5f837e29c807": {
-      "id": "legacy-48cb0f61-07e7-4b0d-85a0-5f837e29c807",
-      "name": "Legacy",
-      "shortName": "LGC",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/133708/593px_legacy_allmode.png",
-      "preMajorVrs": 1662,
-      "vrsRank": 9,
-      "entryStage": "stage3"
-    },
-    "bb-team": {
-      "id": "bb-team",
-      "name": "BB Team",
-      "shortName": "BB",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/139564/671px_bet_boom_team_2024_allmode.png",
-      "preMajorVrs": 1786,
-      "vrsRank": 6,
-      "entryStage": "stage3"
-    },
-    "liquid-cs-go": {
-      "id": "liquid-cs-go",
-      "name": "Liquid",
-      "shortName": "TL",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/3213/463px_team_liquid_2024_full_lightmode.png",
-      "preMajorVrs": 1528,
-      "vrsRank": 21,
+    "heroic": {
+      "id": "heroic",
+      "name": "Heroic",
+      "shortName": "HERO",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/3246/680px_heroic_2023_allmode.png",
+      "preMajorVrs": 1548,
+      "vrsRank": 18,
       "entryStage": "stage1"
-    },
-    "mibr": {
-      "id": "mibr",
-      "name": "MIBR",
-      "shortName": "MIBR",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/3250/600px_mibr_2018.png",
-      "preMajorVrs": 1546,
-      "vrsRank": 19,
-      "entryStage": "stage2"
-    },
-    "themongolz": {
-      "id": "themongolz",
-      "name": "TheMongolz",
-      "shortName": "MGLZ",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/3272/702px_the_mongol_z_2024_03_allmode.png",
-      "preMajorVrs": 1550,
-      "vrsRank": 99,
-      "entryStage": "stage2"
     },
     "imperial-cs-go": {
       "id": "imperial-cs-go",
@@ -197,13 +53,94 @@
       "vrsRank": 35,
       "entryStage": "stage1"
     },
-    "lynn-vision": {
-      "id": "lynn-vision",
-      "name": "Lynn Vision",
-      "shortName": "LVG",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/126439/800px_lynn_vision_gaming_2024_allmode.png",
-      "preMajorVrs": 1267,
-      "vrsRank": 56,
+    "nip": {
+      "id": "nip",
+      "name": "NIP",
+      "shortName": "NIP",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/3218/600px_ninjas_in_pyjamas_2021_lightmode.png",
+      "preMajorVrs": 1564,
+      "vrsRank": 15,
+      "entryStage": "stage1"
+    },
+    "m80-cs-go": {
+      "id": "m80-cs-go",
+      "name": "M80",
+      "shortName": "M80",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/133435/788px_m80_2023_allmode.png",
+      "preMajorVrs": 1489,
+      "vrsRank": 25,
+      "entryStage": "stage1"
+    },
+    "100-thieves-cs-go": {
+      "id": "100-thieves-cs-go",
+      "name": "100 Thieves",
+      "shortName": "100T",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/126452/8474.png",
+      "preMajorVrs": 1511,
+      "vrsRank": 23,
+      "entryStage": "stage1"
+    },
+    "chinggis-warriors": {
+      "id": "chinggis-warriors",
+      "name": "Chinggis Warriors",
+      "shortName": "CW",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/134264/222px_cw_allmode.png",
+      "preMajorVrs": 1272,
+      "vrsRank": 55,
+      "entryStage": "stage1"
+    },
+    "liquid-cs-go": {
+      "id": "liquid-cs-go",
+      "name": "Liquid",
+      "shortName": "TL",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/3213/463px_team_liquid_2024_full_lightmode.png",
+      "preMajorVrs": 1528,
+      "vrsRank": 21,
+      "entryStage": "stage1"
+    },
+    "gosh": {
+      "id": "gosh",
+      "name": "GOSH",
+      "shortName": "GOSH",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/139562/825px_gosh_allmode.png",
+      "preMajorVrs": 1337,
+      "vrsRank": 45,
+      "entryStage": "stage1"
+    },
+    "pvision": {
+      "id": "pvision",
+      "name": "PVISION",
+      "shortName": "PV",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/139565/250px_parivision_allmode.png",
+      "preMajorVrs": 1560,
+      "vrsRank": 16,
+      "entryStage": "stage1"
+    },
+    "dendele-cs": {
+      "id": "dendele-cs",
+      "name": "DENDELE CS",
+      "shortName": "DEN",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/138988/454px_dendele_cs_allmode.png",
+      "preMajorVrs": 1466,
+      "vrsRank": 29,
+      "entryStage": "stage1"
+    },
+    "faze": {
+      "id": "faze",
+      "name": "FaZe",
+      "shortName": "FAZE",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/3212/285px_fa_ze_esports_october_2025_lightmode.png",
+      "preMajorVrs": 1539,
+      "vrsRank": 20,
+      "entryStage": "stage1"
+    },
+    "wildcard": {
+      "id": "wildcard",
+      "name": "Wildcard",
+      "shortName": "WC",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/135273/188px_wildcard_2024_lightmode.png",
+      "preMajorVrs": 1391,
+      "vrsRank": 38,
       "entryStage": "stage1"
     },
     "eternal-fire": {
@@ -224,86 +161,149 @@
       "vrsRank": 48,
       "entryStage": "stage1"
     },
-    "pvision": {
-      "id": "pvision",
-      "name": "PVISION",
-      "shortName": "PV",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/139565/250px_parivision_allmode.png",
-      "preMajorVrs": 1560,
-      "vrsRank": 16,
-      "entryStage": "stage1"
+    "fut-esports-cs-go": {
+      "id": "fut-esports-cs-go",
+      "name": "FUT Esports",
+      "shortName": "FUT",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/136955/fut_esportslogo_square.png",
+      "preMajorVrs": 1721,
+      "vrsRank": 8,
+      "entryStage": "stage2"
     },
-    "faze": {
-      "id": "faze",
-      "name": "FaZe",
-      "shortName": "FAZE",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/3212/285px_fa_ze_esports_october_2025_lightmode.png",
-      "preMajorVrs": 1539,
-      "vrsRank": 20,
-      "entryStage": "stage1"
+    "themongolz": {
+      "id": "themongolz",
+      "name": "TheMongolz",
+      "shortName": "MGLZ",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/3272/702px_the_mongol_z_2024_03_allmode.png",
+      "preMajorVrs": 1550,
+      "vrsRank": 99,
+      "entryStage": "stage2"
     },
-    "heroic": {
-      "id": "heroic",
-      "name": "Heroic",
-      "shortName": "HERO",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/3246/680px_heroic_2023_allmode.png",
-      "preMajorVrs": 1548,
-      "vrsRank": 18,
-      "entryStage": "stage1"
+    "astralis": {
+      "id": "astralis",
+      "name": "Astralis",
+      "shortName": "AST",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/3209/ASTRALIS.png",
+      "preMajorVrs": 1572,
+      "vrsRank": 14,
+      "entryStage": "stage2"
     },
-    "9z": {
-      "id": "9z",
-      "name": "9z",
-      "shortName": "9Z",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/126709/9z_team_2024_lightmode.png",
-      "preMajorVrs": 1490,
-      "vrsRank": 24,
-      "entryStage": "stage1"
+    "nemiga": {
+      "id": "nemiga",
+      "name": "Nemiga",
+      "shortName": "NEMI",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/124522/NEMIGA.png",
+      "preMajorVrs": 1650,
+      "vrsRank": 10,
+      "entryStage": "stage2"
     },
-    "m80-cs-go": {
-      "id": "m80-cs-go",
-      "name": "M80",
-      "shortName": "M80",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/133435/788px_m80_2023_allmode.png",
-      "preMajorVrs": 1489,
-      "vrsRank": 25,
-      "entryStage": "stage1"
+    "the-one": {
+      "id": "the-one",
+      "name": "THE ONE",
+      "shortName": "ONE",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/139563/456px_the_one_lightmode.png",
+      "preMajorVrs": 530,
+      "vrsRank": 318,
+      "entryStage": "stage2"
     },
-    "chinggis-warriors": {
-      "id": "chinggis-warriors",
-      "name": "Chinggis Warriors",
-      "shortName": "CW",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/134264/222px_cw_allmode.png",
-      "preMajorVrs": 1272,
-      "vrsRank": 55,
-      "entryStage": "stage1"
+    "g2": {
+      "id": "g2",
+      "name": "G2",
+      "shortName": "G2",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/3210/5995.png",
+      "preMajorVrs": 1616,
+      "vrsRank": 11,
+      "entryStage": "stage2"
     },
-    "wildcard": {
-      "id": "wildcard",
-      "name": "Wildcard",
-      "shortName": "WC",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/135273/188px_wildcard_2024_lightmode.png",
-      "preMajorVrs": 1391,
-      "vrsRank": 38,
-      "entryStage": "stage1"
+    "natus-vincere-cs-go": {
+      "id": "natus-vincere-cs-go",
+      "name": "Natus Vincere",
+      "shortName": "NAVI",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/3216/1022px_natus_vincere_2021_lightmode.png",
+      "preMajorVrs": 1589,
+      "vrsRank": 13,
+      "entryStage": "stage2"
     },
-    "dendele-cs": {
-      "id": "dendele-cs",
-      "name": "DENDELE CS",
-      "shortName": "DEN",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/138988/454px_dendele_cs_allmode.png",
-      "preMajorVrs": 1466,
-      "vrsRank": 29,
-      "entryStage": "stage1"
+    "mibr": {
+      "id": "mibr",
+      "name": "MIBR",
+      "shortName": "MIBR",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/3250/600px_mibr_2018.png",
+      "preMajorVrs": 1546,
+      "vrsRank": 19,
+      "entryStage": "stage2"
     },
-    "gosh": {
-      "id": "gosh",
-      "name": "GOSH",
-      "shortName": "GOSH",
-      "logo": "https://cdn-api.pandascore.co/images/team/image/139562/825px_gosh_allmode.png",
-      "preMajorVrs": 1337,
-      "vrsRank": 45,
-      "entryStage": "stage1"
+    "bb-team": {
+      "id": "bb-team",
+      "name": "BB Team",
+      "shortName": "BB",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/139564/671px_bet_boom_team_2024_allmode.png",
+      "preMajorVrs": 1786,
+      "vrsRank": 6,
+      "entryStage": "stage3"
+    },
+    "falcons-esports": {
+      "id": "falcons-esports",
+      "name": "Team Falcons",
+      "shortName": "FAL",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/130564/team_falconslogo_square.png",
+      "preMajorVrs": 1764,
+      "vrsRank": 7,
+      "entryStage": "stage3"
+    },
+    "mousesports-cs-go": {
+      "id": "mousesports-cs-go",
+      "name": "MOUZ",
+      "shortName": "MOUZ",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/3240/208px_mouz_2021_allmode.png",
+      "preMajorVrs": 1960,
+      "vrsRank": 1,
+      "entryStage": "stage3"
+    },
+    "spirit": {
+      "id": "spirit",
+      "name": "Spirit",
+      "shortName": "TS",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/124523/153px_team_spirit_2022_lightmode.png",
+      "preMajorVrs": 1842,
+      "vrsRank": 5,
+      "entryStage": "stage3"
+    },
+    "legacy-48cb0f61-07e7-4b0d-85a0-5f837e29c807": {
+      "id": "legacy-48cb0f61-07e7-4b0d-85a0-5f837e29c807",
+      "name": "Legacy",
+      "shortName": "LGC",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/133708/593px_legacy_allmode.png",
+      "preMajorVrs": 1662,
+      "vrsRank": 9,
+      "entryStage": "stage3"
+    },
+    "vitality-cs-go": {
+      "id": "vitality-cs-go",
+      "name": "Vitality",
+      "shortName": "VIT",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/3455/team_vitalitylogo_square.png",
+      "preMajorVrs": 1922,
+      "vrsRank": 2,
+      "entryStage": "stage3"
+    },
+    "aurora-gaming": {
+      "id": "aurora-gaming",
+      "name": "Aurora Gaming",
+      "shortName": "AUR",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/131505/600px_aurora_gaming_2025_allmode.png",
+      "preMajorVrs": 1860,
+      "vrsRank": 4,
+      "entryStage": "stage3"
+    },
+    "furia": {
+      "id": "furia",
+      "name": "FURIA",
+      "shortName": "FURIA",
+      "logo": "https://cdn-api.pandascore.co/images/team/image/124530/8297.png",
+      "preMajorVrs": 1912,
+      "vrsRank": 3,
+      "entryStage": "stage3"
     }
   },
   "stages": {
