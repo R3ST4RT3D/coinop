@@ -1,162 +1,26 @@
 {
-  "vitality": {
-    "name": "Team Vitality",
-    "shortName": "VIT",
-    "aliases": ["vitality", "team vitality", "team-vitality"]
-  },
-  "spirit": {
-    "name": "Team Spirit",
-    "shortName": "SPIRIT",
-    "aliases": ["spirit", "team spirit", "team-spirit"]
-  },
-  "g2": {
-    "name": "G2 Esports",
-    "shortName": "G2",
-    "aliases": ["g2", "g2 esports", "g2-esports"]
-  },
-  "navi": {
-    "name": "Natus Vincere",
-    "shortName": "NAVI",
-    "aliases": ["navi", "natus vincere", "natus-vincere", "na'vi"]
-  },
-  "furia": {
-    "name": "FURIA",
-    "shortName": "FURIA",
-    "aliases": ["furia", "furia esports", "furia-esports"]
-  },
-  "fut": {
-    "name": "FUT Esports",
-    "shortName": "FUT",
-    "aliases": ["fut", "fut esports", "fut-esports"]
-  },
-  "nip": {
-    "name": "Ninjas in Pyjamas",
-    "shortName": "NIP",
-    "aliases": ["nip", "ninjas in pyjamas", "ninjas-in-pyjamas"]
-  },
-  "1win": {
-    "name": "1win",
-    "shortName": "1WIN",
-    "aliases": ["1win", "1win team", "the one", "the-one"]
-  },
-  "mouz": {
-    "name": "MOUZ",
-    "shortName": "MOUZ",
-    "aliases": ["mouz", "mousesports"]
-  },
-  "falcons": {
-    "name": "Team Falcons",
-    "shortName": "FLCN",
-    "aliases": ["falcons", "team falcons", "team-falcons"]
-  },
-  "aurora": {
-    "name": "Aurora Gaming",
-    "shortName": "AUR",
-    "aliases": ["aurora", "aurora gaming", "aurora-gaming"]
-  },
-  "betboom": {
-    "name": "BetBoom Team",
-    "shortName": "BB",
-    "aliases": ["betboom", "betboom team", "betboom-team"]
-  },
-  "faze": {
-    "name": "FaZe Clan",
-    "shortName": "FAZE",
-    "aliases": ["faze", "faze clan", "faze-clan"]
-  },
-  "mongolz": {
-    "name": "The MongolZ",
-    "shortName": "MGLZ",
-    "aliases": ["mongolz", "the mongolz", "the-mongolz"]
-  },
-  "liquid": {
-    "name": "Team Liquid",
-    "shortName": "TL",
-    "aliases": ["liquid", "team liquid", "team-liquid"]
-  },
-  "100t": {
-    "name": "100 Thieves",
-    "shortName": "100T",
-    "aliases": ["100t", "100 thieves", "100-thieves"]
-  },
-  "eternalfire": {
-    "name": "Eternal Fire",
-    "shortName": "EF",
-    "aliases": ["eternal fire", "eternal-fire", "ef"]
-  },
-  "astralis": {
-    "name": "Astralis",
-    "shortName": "AST",
-    "aliases": ["astralis"]
-  },
-  "heroic": {
-    "name": "HEROIC",
-    "shortName": "HERO",
-    "aliases": ["heroic"]
-  },
-  "virtuspro": {
-    "name": "Virtus.pro",
-    "shortName": "VP",
-    "aliases": ["virtus.pro", "virtus pro", "virtus-pro", "vp"]
-  },
-  "3dmax": {
-    "name": "3DMAX",
-    "shortName": "3DMAX",
-    "aliases": ["3dmax"]
-  },
-  "pain": {
-    "name": "paiN Gaming",
-    "shortName": "PAIN",
-    "aliases": ["pain", "pain gaming", "pain-gaming"]
-  },
-  "mibr": {
-    "name": "MIBR",
-    "shortName": "MIBR",
-    "aliases": ["mibr"]
-  },
-  "complexity": {
-    "name": "Complexity",
-    "shortName": "COL",
-    "aliases": ["complexity", "complexity gaming", "complexity-gaming"]
-  },
-  "gamerlegion": {
-    "name": "GamerLegion",
-    "shortName": "GL",
-    "aliases": ["gamerlegion", "gamer legion", "gamer-legion"]
-  },
-  "saw": {
-    "name": "SAW",
-    "shortName": "SAW",
-    "aliases": ["saw"]
-  },
-  "big": {
-    "name": "BIG",
-    "shortName": "BIG",
-    "aliases": ["big", "big clan"]
-  },
-  "flyquest": {
-    "name": "FlyQuest",
-    "shortName": "FQ",
-    "aliases": ["flyquest"]
-  },
-  "imperial": {
-    "name": "Imperial",
-    "shortName": "IMP",
-    "aliases": ["imperial", "imperial esports", "imperial-esports"]
-  },
-  "wildcards": {
-    "name": "Wildcard",
-    "shortName": "WC",
-    "aliases": ["wildcard", "wildcard gaming", "wildcard-gaming"]
-  },
-  "lynnvision": {
-    "name": "Lynn Vision",
-    "shortName": "LVG",
-    "aliases": ["lynn vision", "lynn-vision", "lynn vision gaming"]
-  },
-  "tyloo": {
-    "name": "TYLOO",
-    "shortName": "TYL",
-    "aliases": ["tyloo"]
-  }
+  "gosh": "BC.Game",
+  "the one": "1win",
+  "1win team": "1win",
+  "bb team": "BetBoom",
+  "pvision": "PARIVISION",
+  "nip": "Ninjas in Pyjamas",
+  "navi": "Natus Vincere",
+  "na vi": "Natus Vincere",
+  "fut": "FUT Esports",
+  "100t": "100 Thieves",
+  "lvg": "Lynn Vision",
+  "tl": "Liquid",
+  "team liquid": "Liquid",
+  "team vitality": "Vitality",
+  "team spirit": "Spirit",
+  "team falcons": "Falcons",
+  "g2 esports": "G2",
+  "faze clan": "FaZe",
+  "the mongolz": "The MongolZ",
+  "aurora gaming": "Aurora",
+  "nemiga gaming": "Nemiga",
+  "imperial esports": "Imperial",
+  "9z team": "9z",
+  "dendele cs": "DENDELE"
 }

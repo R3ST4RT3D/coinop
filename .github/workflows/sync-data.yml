@@ -27,9 +27,8 @@ jobs:
       - name: Sync Valve VRS & PandaScore Live Results
         env:
           PANDASCORE_TOKEN: ${{ secrets.PANDASCORE_TOKEN }}
-        run: |
-          npm run sync:vrs || echo "VRS sync skipped"
-          npm run sync:live
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run sync:live
 
       - name: Commit and push if tournament data changed
         run: |
