@@ -2,7 +2,7 @@
   "id": "pgl-singapore-2026",
   "name": "PGL Major Singapore 2026",
   "version": 2,
-  "lastUpdated": "2026-12-07T15:21:02.530Z",
+  "lastUpdated": "2026-12-07T15:53:10.418Z",
   "activeWindow": {
     "startDate": "2026-11-24",
     "endDate": "2026-12-13"
@@ -24,7 +24,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/126709/9z_team_2024_lightmode.png",
       "preMajorVrs": 1490,
       "vrsRank": 24,
-      "entryStage": "stage1"
+      "entryStage": "stage1",
+      "preMajorFormElo": -6,
+      "preMajorFormMatches": 13,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "lynn-vision": {
       "id": "lynn-vision",
@@ -33,7 +36,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/126439/800px_lynn_vision_gaming_2024_allmode.png",
       "preMajorVrs": 1267,
       "vrsRank": 56,
-      "entryStage": "stage1"
+      "entryStage": "stage1",
+      "preMajorFormElo": 10,
+      "preMajorFormMatches": 10,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "heroic": {
       "id": "heroic",
@@ -42,7 +48,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/3246/680px_heroic_2023_allmode.png",
       "preMajorVrs": 1548,
       "vrsRank": 18,
-      "entryStage": "stage1"
+      "entryStage": "stage1",
+      "preMajorFormElo": -2,
+      "preMajorFormMatches": 19,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "imperial-cs-go": {
       "id": "imperial-cs-go",
@@ -51,7 +60,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/126377/711px_imperial_esports_2025_allmode.png",
       "preMajorVrs": 1406,
       "vrsRank": 35,
-      "entryStage": "stage1"
+      "entryStage": "stage1",
+      "preMajorFormElo": 6,
+      "preMajorFormMatches": 21,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "nip": {
       "id": "nip",
@@ -60,7 +72,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/3218/600px_ninjas_in_pyjamas_2021_lightmode.png",
       "preMajorVrs": 1564,
       "vrsRank": 15,
-      "entryStage": "stage1"
+      "entryStage": "stage1",
+      "preMajorFormElo": 1,
+      "preMajorFormMatches": 23,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "m80-cs-go": {
       "id": "m80-cs-go",
@@ -69,7 +84,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/133435/788px_m80_2023_allmode.png",
       "preMajorVrs": 1489,
       "vrsRank": 25,
-      "entryStage": "stage1"
+      "entryStage": "stage1",
+      "preMajorFormElo": 2,
+      "preMajorFormMatches": 10,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "100-thieves-cs-go": {
       "id": "100-thieves-cs-go",
@@ -78,7 +96,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/126452/8474.png",
       "preMajorVrs": 1511,
       "vrsRank": 23,
-      "entryStage": "stage1"
+      "entryStage": "stage1",
+      "preMajorFormElo": 13,
+      "preMajorFormMatches": 23,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "chinggis-warriors": {
       "id": "chinggis-warriors",
@@ -87,7 +108,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/134264/222px_cw_allmode.png",
       "preMajorVrs": 1272,
       "vrsRank": 55,
-      "entryStage": "stage1"
+      "entryStage": "stage1",
+      "preMajorFormElo": -1,
+      "preMajorFormMatches": 16,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "liquid-cs-go": {
       "id": "liquid-cs-go",
@@ -96,7 +120,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/3213/463px_team_liquid_2024_full_lightmode.png",
       "preMajorVrs": 1528,
       "vrsRank": 21,
-      "entryStage": "stage1"
+      "entryStage": "stage1",
+      "preMajorFormElo": 2,
+      "preMajorFormMatches": 19,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "gosh": {
       "id": "gosh",
@@ -105,7 +132,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/139562/825px_gosh_allmode.png",
       "preMajorVrs": 1337,
       "vrsRank": 45,
-      "entryStage": "stage1"
+      "entryStage": "stage1",
+      "preMajorFormElo": 0,
+      "preMajorFormMatches": 0,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "pvision": {
       "id": "pvision",
@@ -114,7 +144,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/139565/250px_parivision_allmode.png",
       "preMajorVrs": 1560,
       "vrsRank": 16,
-      "entryStage": "stage1"
+      "entryStage": "stage1",
+      "preMajorFormElo": 0,
+      "preMajorFormMatches": 0,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "dendele-cs": {
       "id": "dendele-cs",
@@ -123,7 +156,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/138988/454px_dendele_cs_allmode.png",
       "preMajorVrs": 1466,
       "vrsRank": 29,
-      "entryStage": "stage1"
+      "entryStage": "stage1",
+      "preMajorFormElo": 3,
+      "preMajorFormMatches": 18,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "faze": {
       "id": "faze",
@@ -132,7 +168,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/3212/285px_fa_ze_esports_october_2025_lightmode.png",
       "preMajorVrs": 1539,
       "vrsRank": 20,
-      "entryStage": "stage1"
+      "entryStage": "stage1",
+      "preMajorFormElo": -9,
+      "preMajorFormMatches": 19,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "wildcard": {
       "id": "wildcard",
@@ -141,7 +180,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/135273/188px_wildcard_2024_lightmode.png",
       "preMajorVrs": 1391,
       "vrsRank": 38,
-      "entryStage": "stage1"
+      "entryStage": "stage1",
+      "preMajorFormElo": 3,
+      "preMajorFormMatches": 21,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "eternal-fire": {
       "id": "eternal-fire",
@@ -150,7 +192,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/129413/800px_eternal_fire_2023_allmode.png",
       "preMajorVrs": 1513,
       "vrsRank": 22,
-      "entryStage": "stage1"
+      "entryStage": "stage1",
+      "preMajorFormElo": 1,
+      "preMajorFormMatches": 25,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "flyquest-cs-go": {
       "id": "flyquest-cs-go",
@@ -159,7 +204,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/134746/fly_questlogo_square.png",
       "preMajorVrs": 1318,
       "vrsRank": 48,
-      "entryStage": "stage1"
+      "entryStage": "stage1",
+      "preMajorFormElo": 7,
+      "preMajorFormMatches": 18,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "fut-esports-cs-go": {
       "id": "fut-esports-cs-go",
@@ -168,16 +216,22 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/136955/fut_esportslogo_square.png",
       "preMajorVrs": 1721,
       "vrsRank": 8,
-      "entryStage": "stage2"
+      "entryStage": "stage2",
+      "preMajorFormElo": -2,
+      "preMajorFormMatches": 6,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "themongolz": {
       "id": "themongolz",
       "name": "TheMongolz",
       "shortName": "MGLZ",
       "logo": "https://cdn-api.pandascore.co/images/team/image/3272/702px_the_mongol_z_2024_03_allmode.png",
-      "preMajorVrs": 1550,
-      "vrsRank": 99,
-      "entryStage": "stage2"
+      "preMajorVrs": 1554,
+      "vrsRank": 17,
+      "entryStage": "stage2",
+      "preMajorFormElo": 17,
+      "preMajorFormMatches": 16,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "astralis": {
       "id": "astralis",
@@ -186,7 +240,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/3209/ASTRALIS.png",
       "preMajorVrs": 1572,
       "vrsRank": 14,
-      "entryStage": "stage2"
+      "entryStage": "stage2",
+      "preMajorFormElo": -1,
+      "preMajorFormMatches": 15,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "nemiga": {
       "id": "nemiga",
@@ -195,16 +252,22 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/124522/NEMIGA.png",
       "preMajorVrs": 1650,
       "vrsRank": 10,
-      "entryStage": "stage2"
+      "entryStage": "stage2",
+      "preMajorFormElo": 4,
+      "preMajorFormMatches": 19,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "the-one": {
       "id": "the-one",
       "name": "THE ONE",
       "shortName": "ONE",
       "logo": "https://cdn-api.pandascore.co/images/team/image/139563/456px_the_one_lightmode.png",
-      "preMajorVrs": 530,
-      "vrsRank": 318,
-      "entryStage": "stage2"
+      "preMajorVrs": 1598,
+      "vrsRank": 12,
+      "entryStage": "stage2",
+      "preMajorFormElo": 0,
+      "preMajorFormMatches": 0,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "g2": {
       "id": "g2",
@@ -213,7 +276,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/3210/5995.png",
       "preMajorVrs": 1616,
       "vrsRank": 11,
-      "entryStage": "stage2"
+      "entryStage": "stage2",
+      "preMajorFormElo": -12,
+      "preMajorFormMatches": 12,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "natus-vincere-cs-go": {
       "id": "natus-vincere-cs-go",
@@ -222,7 +288,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/3216/1022px_natus_vincere_2021_lightmode.png",
       "preMajorVrs": 1589,
       "vrsRank": 13,
-      "entryStage": "stage2"
+      "entryStage": "stage2",
+      "preMajorFormElo": 16,
+      "preMajorFormMatches": 19,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "mibr": {
       "id": "mibr",
@@ -231,7 +300,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/3250/600px_mibr_2018.png",
       "preMajorVrs": 1546,
       "vrsRank": 19,
-      "entryStage": "stage2"
+      "entryStage": "stage2",
+      "preMajorFormElo": -1,
+      "preMajorFormMatches": 10,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "bb-team": {
       "id": "bb-team",
@@ -240,7 +312,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/139564/671px_bet_boom_team_2024_allmode.png",
       "preMajorVrs": 1786,
       "vrsRank": 6,
-      "entryStage": "stage3"
+      "entryStage": "stage3",
+      "preMajorFormElo": 0,
+      "preMajorFormMatches": 0,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "falcons-esports": {
       "id": "falcons-esports",
@@ -249,7 +324,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/130564/team_falconslogo_square.png",
       "preMajorVrs": 1764,
       "vrsRank": 7,
-      "entryStage": "stage3"
+      "entryStage": "stage3",
+      "preMajorFormElo": -5,
+      "preMajorFormMatches": 17,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "mousesports-cs-go": {
       "id": "mousesports-cs-go",
@@ -258,7 +336,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/3240/208px_mouz_2021_allmode.png",
       "preMajorVrs": 1960,
       "vrsRank": 1,
-      "entryStage": "stage3"
+      "entryStage": "stage3",
+      "preMajorFormElo": 0,
+      "preMajorFormMatches": 22,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "spirit": {
       "id": "spirit",
@@ -267,7 +348,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/124523/153px_team_spirit_2022_lightmode.png",
       "preMajorVrs": 1842,
       "vrsRank": 5,
-      "entryStage": "stage3"
+      "entryStage": "stage3",
+      "preMajorFormElo": -3,
+      "preMajorFormMatches": 17,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "legacy-48cb0f61-07e7-4b0d-85a0-5f837e29c807": {
       "id": "legacy-48cb0f61-07e7-4b0d-85a0-5f837e29c807",
@@ -276,7 +360,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/133708/593px_legacy_allmode.png",
       "preMajorVrs": 1662,
       "vrsRank": 9,
-      "entryStage": "stage3"
+      "entryStage": "stage3",
+      "preMajorFormElo": -22,
+      "preMajorFormMatches": 15,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "vitality-cs-go": {
       "id": "vitality-cs-go",
@@ -285,7 +372,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/3455/team_vitalitylogo_square.png",
       "preMajorVrs": 1922,
       "vrsRank": 2,
-      "entryStage": "stage3"
+      "entryStage": "stage3",
+      "preMajorFormElo": -6,
+      "preMajorFormMatches": 16,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "aurora-gaming": {
       "id": "aurora-gaming",
@@ -294,7 +384,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/131505/600px_aurora_gaming_2025_allmode.png",
       "preMajorVrs": 1860,
       "vrsRank": 4,
-      "entryStage": "stage3"
+      "entryStage": "stage3",
+      "preMajorFormElo": -8,
+      "preMajorFormMatches": 20,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     },
     "furia": {
       "id": "furia",
@@ -303,7 +396,10 @@
       "logo": "https://cdn-api.pandascore.co/images/team/image/124530/8297.png",
       "preMajorVrs": 1912,
       "vrsRank": 3,
-      "entryStage": "stage3"
+      "entryStage": "stage3",
+      "preMajorFormElo": 2,
+      "preMajorFormMatches": 25,
+      "preMajorFormSyncedAt": "2026-12-07T15:53:07.521Z"
     }
   },
   "stages": {
@@ -874,21 +970,21 @@
         "fut-esports-cs-go",
         "nemiga",
         "g2",
+        "the-one",
         "natus-vincere-cs-go",
         "astralis",
         "themongolz",
-        "mibr",
-        "the-one"
+        "mibr"
       ],
       "initialSeeds": [
         "fut-esports-cs-go",
         "nemiga",
         "g2",
+        "the-one",
         "natus-vincere-cs-go",
         "astralis",
         "themongolz",
         "mibr",
-        "the-one",
         "flyquest-cs-go",
         "nip",
         "liquid-cs-go",

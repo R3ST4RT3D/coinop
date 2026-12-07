@@ -1,12 +1,18 @@
-import { matchWinProbability, type TeamRating } from '../engine/ratings';
+import { seriesWinProbability, type TeamRating } from '../engine/ratings';
 import type { PlayoffTeamOdds } from '../engine/simulator';
-import type { ModelMode, Team, TournamentMatch } from '../types/tournament';
+import type {
+  MapPoolDataset,
+  ModelMode,
+  Team,
+  TournamentMatch,
+} from '../types/tournament';
 import { TeamBadge } from './TeamBadge';
 
 interface PlayoffBracketProps {
   matches: TournamentMatch[];
   teams: Record<string, Team>;
   ratings: Record<string, TeamRating>;
+  mapPools: MapPoolDataset | null;
   teamOdds: Record<string, PlayoffTeamOdds> | null;
   modelMode: ModelMode;
   hasUserPicks: boolean;
@@ -24,6 +30,7 @@ export function PlayoffBracket({
   matches,
   teams,
   ratings,
+  mapPools,
   teamOdds,
   modelMode,
   hasUserPicks,
@@ -42,8 +49,25 @@ export function PlayoffBracket({
 
     const rA = match.teamAId ? ratings[match.teamAId]?.activeRating ?? 1600 : 1600;
     const rB = match.teamBId ? ratings[match.teamBId]?.activeRating ?? 1600 : 1600;
-    const pA = bothReady ? matchWinProbability(rA, rB, match.format) : 0.5;
+
+    const pred = bothReady
+      ? seriesWinProbability(
+          match.teamAId,
+          match.teamBId,
+          rA,
+          rB,
+          match.format,
+          modelMode,
+          mapPools,
+          rA >= rB,
+        )
+      : { winProbA: 0.5, maps: [], mapWinProbsA: [], usedVeto: false };
+
+    const pA = pred.winProbA;
     const pB = 1 - pA;
+    const vetoTooltip = pred.usedVeto
+      ? `Predicted veto: ${pred.maps.join(' · ')}`
+      : undefined;
 
     const aWon = match.winnerId !== null && match.winnerId === match.teamAId;
     const bWon = match.winnerId !== null && match.winnerId === match.teamBId;
@@ -59,7 +83,7 @@ export function PlayoffBracket({
       >
         <div className="mb-2 flex items-center justify-between text-[11px]">
           <span className="font-mono font-bold text-slate-400">{match.bucket}</span>
-          <span className="flex items-center gap-1.5 font-mono text-slate-400">
+          <span className="flex items-center gap-1.5 font-mono text-slate-400" title={vetoTooltip}>
             <span>{match.format}</span>
             {match.locked && (
               <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-semibold text-slate-300">
@@ -69,7 +93,6 @@ export function PlayoffBracket({
           </span>
         </div>
 
-        {/* Team A */}
         <button
           type="button"
           disabled={match.locked || !bothReady}
@@ -94,7 +117,7 @@ export function PlayoffBracket({
                 : undefined
             }
           />
-          <span className="font-mono text-xs font-semibold text-slate-300">
+          <span className="font-mono text-xs font-semibold text-slate-300" title={vetoTooltip}>
             {match.locked && match.scoreA !== null
               ? match.scoreA
               : bothReady
@@ -103,7 +126,6 @@ export function PlayoffBracket({
           </span>
         </button>
 
-        {/* Team B */}
         <button
           type="button"
           disabled={match.locked || !bothReady}
@@ -128,7 +150,7 @@ export function PlayoffBracket({
                 : undefined
             }
           />
-          <span className="font-mono text-xs font-semibold text-slate-300">
+          <span className="font-mono text-xs font-semibold text-slate-300" title={vetoTooltip}>
             {match.locked && match.scoreB !== null
               ? match.scoreB
               : bothReady
@@ -136,6 +158,12 @@ export function PlayoffBracket({
                 : '—'}
           </span>
         </button>
+
+        {!match.locked && pred.usedVeto && pred.maps.length > 0 && (
+          <div className="mt-2 truncate border-t border-slate-800/80 pt-1.5 font-mono text-[10px] text-slate-400">
+            Veto: {pred.maps.join(' · ')}
+          </div>
+        )}
       </div>
     );
   };
@@ -143,14 +171,7 @@ export function PlayoffBracket({
   return (
     <section className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/80 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h3 className="text-sm font-bold text-slate-100">
-            Championship Bracket Simulator
-          </h3>
-          <p className="text-xs text-slate-400">
-            Click winners through Quarterfinals, Semifinals, and the BO5 Grand Final.
-          </p>
-        </div>
+        <h3 className="text-sm font-bold text-slate-100">Playoff Bracket</h3>
 
         <div className="flex flex-wrap items-center gap-2">
           {hasUserPicks && (
@@ -160,23 +181,21 @@ export function PlayoffBracket({
                 onClick={onClearUserPicks}
                 className="rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800"
               >
-                Clear My Bracket Picks
+                Clear Bracket Picks
               </button>
               <button
                 type="button"
                 onClick={onApplyBracketToCard}
                 className="rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-sky-400"
               >
-                Apply Bracket to My Pick&apos;Em
+                Apply to Pick&apos;Em Card
               </button>
             </>
           )}
         </div>
       </div>
 
-      {/* 3-Round Playoff Tree */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        {/* Quarterfinals */}
         <div className="space-y-3">
           <div className="border-b border-slate-800 pb-1.5 text-xs font-bold tracking-wider text-slate-300 uppercase">
             Quarterfinals (BO3)
@@ -184,7 +203,6 @@ export function PlayoffBracket({
           {qfMatches.map(renderMatch)}
         </div>
 
-        {/* Semifinals */}
         <div className="flex flex-col justify-around space-y-3">
           <div className="border-b border-slate-800 pb-1.5 text-xs font-bold tracking-wider text-slate-300 uppercase">
             Semifinals (BO3)
@@ -194,7 +212,6 @@ export function PlayoffBracket({
           </div>
         </div>
 
-        {/* Grand Final + Title Odds */}
         <div className="flex flex-col justify-between space-y-4">
           <div>
             <div className="mb-3 border-b border-slate-800 pb-1.5 text-xs font-bold tracking-wider text-amber-400 uppercase">
@@ -206,7 +223,7 @@ export function PlayoffBracket({
           {teamOdds && (
             <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
               <div className="mb-2 flex items-center justify-between text-[10px] font-bold tracking-wider text-slate-400 uppercase">
-                <span>Playoff Title Odds</span>
+                <span>Playoff Odds</span>
                 <span>SF · GF · Win</span>
               </div>
               <div className="space-y-1.5">

@@ -12,6 +12,10 @@ export interface Team {
   preMajorVrs: number;
   vrsRank: number;
   entryStage: 'stage1' | 'stage2' | 'stage3';
+  /** Cached opponent-weighted 60-day pre-Major form adjustment (capped +/-35 Elo). */
+  preMajorFormElo?: number;
+  preMajorFormMatches?: number;
+  preMajorFormSyncedAt?: string;
   /** Optional negative Elo adjustment for confirmed stand-ins (hidden from UI). */
   rosterPenaltyElo?: number;
 }
@@ -76,6 +80,30 @@ export interface TournamentData {
   };
   teams: Record<string, Team>;
   stages: Record<StageId, StageConfig>;
+}
+
+export interface TeamMapRecord {
+  played: number;
+  wins: number;
+  roundsFor: number;
+  roundsAgainst: number;
+  firstBans: number;
+  firstPicks: number;
+}
+
+export interface TeamMapPool {
+  totalMaps: number;
+  totalVetoes: number;
+  maps: Record<string, TeamMapRecord>;
+}
+
+export interface MapPoolDataset {
+  tournamentId: string;
+  lastUpdated: string;
+  source: string;
+  activeMapPool: string[];
+  liquipediaPages?: string[];
+  teams: Record<string, TeamMapPool>;
 }
 
 export interface SwissPickEmCard {

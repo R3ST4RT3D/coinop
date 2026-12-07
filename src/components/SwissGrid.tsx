@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { matchWinProbability, type TeamRating } from '../engine/ratings';
+import { seriesWinProbability, type TeamRating } from '../engine/ratings';
 import type { SwissTeamOdds } from '../engine/simulator';
 import type { SwissBracketState, SwissTeamStanding } from '../engine/swiss';
 import type {
+  MapPoolDataset,
   ModelMode,
   StageConfig,
   Team,
@@ -15,6 +16,7 @@ interface SwissGridProps {
   bracket: SwissBracketState;
   teams: Record<string, Team>;
   ratings: Record<string, TeamRating>;
+  mapPools: MapPoolDataset | null;
   conditionalOdds: Record<string, SwissTeamOdds> | null;
   modelMode: ModelMode;
   hasUserMatchPicks: boolean;
@@ -23,19 +25,94 @@ interface SwissGridProps {
   onApplyBracketToCard: () => void;
 }
 
+interface PoolMeta {
+  title: string;
+  tag?: string;
+  headerClass: string;
+  order: number;
+}
+
+const POOL_META: Record<string, PoolMeta> = {
+  '2-0': {
+    title: '2-0',
+    tag: 'Advance',
+    headerClass: 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300',
+    order: 1,
+  },
+  '1-0': {
+    title: '1-0',
+    headerClass: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
+    order: 2,
+  },
+  '2-1': {
+    title: '2-1',
+    tag: 'Advance',
+    headerClass: 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300',
+    order: 3,
+  },
+  '1-1': {
+    title: '1-1',
+    headerClass: 'border-slate-700 bg-slate-800/70 text-slate-300',
+    order: 4,
+  },
+  '2-2': {
+    title: '2-2',
+    tag: 'Deciders',
+    headerClass: 'border-amber-500/35 bg-amber-500/10 text-amber-300',
+    order: 5,
+  },
+  '0-1': {
+    title: '0-1',
+    headerClass: 'border-rose-500/30 bg-rose-500/10 text-rose-300',
+    order: 6,
+  },
+  '1-2': {
+    title: '1-2',
+    tag: 'Elim',
+    headerClass: 'border-rose-500/35 bg-rose-500/10 text-rose-300',
+    order: 7,
+  },
+  '0-2': {
+    title: '0-2',
+    tag: 'Elim',
+    headerClass: 'border-rose-500/35 bg-rose-500/10 text-rose-300',
+    order: 8,
+  },
+};
+
+function getPoolMeta(bucket: string): PoolMeta {
+  return (
+    POOL_META[bucket] ?? {
+      title: bucket,
+      headerClass: 'border-slate-700 bg-slate-800/70 text-slate-300',
+      order: 99,
+    }
+  );
+}
+
+function groupMatchesByPool(
+  matches: TournamentMatch[],
+): Array<{ bucket: string; meta: PoolMeta; matches: TournamentMatch[] }> {
+  const map = new Map<string, TournamentMatch[]>();
+  for (const match of matches) {
+    const key = match.bucket || '0-0';
+    const list = map.get(key);
+    if (list) list.push(match);
+    else map.set(key, [match]);
+  }
+
+  return Array.from(map.entries())
+    .map(([bucket, list]) => ({
+      bucket,
+      meta: getPoolMeta(bucket),
+      matches: list,
+    }))
+    .sort((a, b) => a.meta.order - b.meta.order);
+}
+
 function pct(value: number | undefined): string {
   if (value === undefined || Number.isNaN(value)) return '—';
   return `${Math.round(value * 100)}%`;
-}
-
-function bucketBadgeStyle(bucket: string): string {
-  if (bucket.startsWith('2-0') || bucket.startsWith('1-0')) {
-    return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
-  }
-  if (bucket.startsWith('0-2') || bucket.startsWith('0-1')) {
-    return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
-  }
-  return 'bg-slate-800 text-slate-300 border-slate-700';
 }
 
 function outcomeBadge(standing: SwissTeamStanding) {
@@ -79,6 +156,7 @@ export function SwissGrid({
   bracket,
   teams,
   ratings,
+  mapPools,
   conditionalOdds,
   modelMode,
   hasUserMatchPicks,
@@ -93,8 +171,25 @@ export function SwissGrid({
     const teamB = match.teamBId ? teams[match.teamBId] : null;
     const rA = match.teamAId ? ratings[match.teamAId]?.activeRating ?? 1600 : 1600;
     const rB = match.teamBId ? ratings[match.teamBId]?.activeRating ?? 1600 : 1600;
-    const pA = matchWinProbability(rA, rB, match.format);
+
+    const seedA = match.teamAId ? bracket.standings[match.teamAId]?.initialSeed ?? 99 : 99;
+    const seedB = match.teamBId ? bracket.standings[match.teamBId]?.initialSeed ?? 99 : 99;
+    const pred = seriesWinProbability(
+      match.teamAId,
+      match.teamBId,
+      rA,
+      rB,
+      match.format,
+      modelMode,
+      mapPools,
+      seedA <= seedB,
+    );
+
+    const pA = pred.winProbA;
     const pB = 1 - pA;
+    const vetoTooltip = pred.usedVeto
+      ? `Predicted veto: ${pred.maps.join(' · ')}`
+      : undefined;
 
     const aWon = match.winnerId !== null && match.winnerId === match.teamAId;
     const bWon = match.winnerId !== null && match.winnerId === match.teamBId;
@@ -109,34 +204,26 @@ export function SwissGrid({
         }`}
       >
         <div className="mb-1.5 flex items-center justify-between text-[10px]">
-          <span
-            className={`rounded border px-1.5 py-0.5 font-mono font-semibold ${bucketBadgeStyle(
-              match.bucket,
-            )}`}
-          >
-            {match.bucket}
+          <span className="font-mono font-semibold text-slate-500" title={vetoTooltip}>
+            {match.format}
           </span>
-          <span className="flex items-center gap-1.5 font-mono text-slate-400">
-            <span>{match.format}</span>
-            {match.locked && (
-              <span
-                className="inline-flex items-center gap-0.5 rounded bg-slate-800 px-1 py-0.5 text-[9px] font-semibold text-slate-300"
-                title="Official completed result"
-              >
-                <svg className="h-2.5 w-2.5" viewBox="0 0 20 20" fill="currentColor">
-                  <path
-                    fillRule="evenodd"
-                    d="M10 2a4 4 0 00-4 4v2H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-1V6a4 4 0 00-4-4zm2 6V6a2 2 0 10-4 0v2h4z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                FINAL
-              </span>
-            )}
-          </span>
+          {match.locked && (
+            <span
+              className="inline-flex items-center gap-0.5 rounded bg-slate-800 px-1 py-0.5 font-mono text-[9px] font-semibold text-slate-300"
+              title="Official completed result"
+            >
+              <svg className="h-2.5 w-2.5" viewBox="0 0 20 20" fill="currentColor">
+                <path
+                  fillRule="evenodd"
+                  d="M10 2a4 4 0 00-4 4v2H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-1V6a4 4 0 00-4-4zm2 6V6a2 2 0 10-4 0v2h4z"
+                  clipRule="evenodd"
+                />
+              </svg>
+              FINAL
+            </span>
+          )}
         </div>
 
-        {/* Team A Row */}
         <button
           type="button"
           disabled={match.locked || !match.teamAId}
@@ -160,12 +247,11 @@ export function SwissGrid({
                 : undefined
             }
           />
-          <span className="font-mono text-[11px] font-semibold text-slate-300">
+          <span className="font-mono text-[11px] font-semibold text-slate-300" title={vetoTooltip}>
             {match.locked && match.scoreA !== null ? match.scoreA : `${Math.round(pA * 100)}%`}
           </span>
         </button>
 
-        {/* Team B Row */}
         <button
           type="button"
           disabled={match.locked || !match.teamBId}
@@ -189,10 +275,33 @@ export function SwissGrid({
                 : undefined
             }
           />
-          <span className="font-mono text-[11px] font-semibold text-slate-300">
+          <span className="font-mono text-[11px] font-semibold text-slate-300" title={vetoTooltip}>
             {match.locked && match.scoreB !== null ? match.scoreB : `${Math.round(pB * 100)}%`}
           </span>
         </button>
+      </div>
+    );
+  };
+
+  const renderRoundMatches = (roundNum: number, matches: TournamentMatch[]) => {
+    if (roundNum === 1) {
+      return <div className="space-y-2">{matches.map(renderMatchCard)}</div>;
+    }
+
+    const groups = groupMatchesByPool(matches);
+    return (
+      <div className="space-y-3">
+        {groups.map((group) => (
+          <div key={group.bucket} className="space-y-2">
+            <div
+              className={`flex items-center justify-between rounded-md border px-2 py-1 font-mono text-[10px] font-bold tracking-wider uppercase ${group.meta.headerClass}`}
+            >
+              <span>{group.meta.title}</span>
+              {group.meta.tag && <span className="opacity-80">{group.meta.tag}</span>}
+            </div>
+            <div className="space-y-2">{group.matches.map(renderMatchCard)}</div>
+          </div>
+        ))}
       </div>
     );
   };
@@ -238,16 +347,8 @@ export function SwissGrid({
 
   return (
     <section className="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
-      {/* Toolbar */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h3 className="text-sm font-bold text-slate-100">
-            {stage.name} Match Simulator
-          </h3>
-          <p className="text-xs text-slate-400">
-            Click teams in open matches to simulate Round 1 → Round 5 and see conditional slot odds.
-          </p>
-        </div>
+        <h3 className="text-sm font-bold text-slate-100">{stage.name} Bracket</h3>
 
         <div className="flex flex-wrap items-center gap-2">
           {hasUserMatchPicks && (
@@ -257,21 +358,20 @@ export function SwissGrid({
                 onClick={onClearUserPicks}
                 className="rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-300 hover:bg-slate-800"
               >
-                Clear My Simulated Picks
+                Clear Bracket Picks
               </button>
               <button
                 type="button"
                 onClick={onApplyBracketToCard}
                 className="rounded-lg bg-sky-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-sky-400"
               >
-                Apply Bracket to My Pick&apos;Em
+                Apply to Pick&apos;Em Card
               </button>
             </>
           )}
         </div>
       </div>
 
-      {/* Mobile Round Switcher (<768px) */}
       <div className="mb-3 flex gap-1 overflow-x-auto md:hidden">
         {(['r1', 'r2', 'r3', 'r4', 'r5', 'final'] as const).map((tab) => (
           <button
@@ -289,29 +389,25 @@ export function SwissGrid({
         ))}
       </div>
 
-      {/* Mobile Single-Column View */}
       <div className="md:hidden">
         {mobileTab === 'final' ? (
           renderStandingsColumn()
         ) : (
-          <div className="space-y-2">
-            {(() => {
-              const roundNum = Number(mobileTab.replace('r', ''));
-              const roundView = bracket.rounds.find((r) => r.round === roundNum);
-              if (!roundView || roundView.matches.length === 0) {
-                return (
-                  <div className="rounded-lg border border-dashed border-slate-800 p-6 text-center text-xs text-slate-500">
-                    Complete earlier rounds to generate Round {roundNum} matchups.
-                  </div>
-                );
-              }
-              return roundView.matches.map(renderMatchCard);
-            })()}
-          </div>
+          (() => {
+            const roundNum = Number(mobileTab.replace('r', ''));
+            const roundView = bracket.rounds.find((r) => r.round === roundNum);
+            if (!roundView || roundView.matches.length === 0) {
+              return (
+                <div className="rounded-lg border border-dashed border-slate-800 p-6 text-center text-xs text-slate-500">
+                  Complete earlier rounds to pair Round {roundNum}.
+                </div>
+              );
+            }
+            return renderRoundMatches(roundNum, roundView.matches);
+          })()
         )}
       </div>
 
-      {/* Desktop 6-Column Swiss Table */}
       <div className="hidden gap-3 md:grid md:grid-cols-6">
         {bracket.rounds.map((roundView) => (
           <div key={roundView.round} className="flex flex-col">
@@ -326,15 +422,14 @@ export function SwissGrid({
 
             {roundView.matches.length === 0 ? (
               <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-slate-800/90 bg-slate-950/40 p-4 text-center text-[11px] text-slate-500">
-                Finish Round {roundView.round - 1} picks to pair
+                Finish Round {roundView.round - 1} to pair
               </div>
             ) : (
-              <div className="space-y-2">{roundView.matches.map(renderMatchCard)}</div>
+              renderRoundMatches(roundView.round, roundView.matches)
             )}
           </div>
         ))}
 
-        {/* Final Standings & Conditional Slot Odds Column */}
         <div className="flex flex-col">
           <div className="mb-2 flex items-center justify-between border-b border-slate-800 pb-1.5">
             <span className="text-xs font-bold tracking-wider text-slate-300 uppercase">

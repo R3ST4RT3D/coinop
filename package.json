@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "sync:vrs": "node scripts/sync-vrs.mjs",
-    "sync:live": "node scripts/sync-live.mjs"
+    "sync:live": "node scripts/sync-live.mjs",
+    "sync:stats": "node scripts/sync-stats.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

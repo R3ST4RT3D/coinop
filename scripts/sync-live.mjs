@@ -10,7 +10,9 @@ const VALVE_VRS_API =
   'https://api.github.com/repos/ValveSoftware/counter-strike_regional_standings/contents/live';
 const VALVE_VRS_RAW =
   'https://raw.githubusercontent.com/ValveSoftware/counter-strike_regional_standings/main/live';
+
 const FORCE = process.argv.includes('--force');
+const REFRESH_FORM = process.argv.includes('--refresh-form');
 
 function normalizeKey(value) {
   return String(value ?? '')
@@ -217,9 +219,7 @@ async function fetchValvePreMajorVrs(startDate) {
 
   try {
     const rawRes = await fetch(markdownUrl);
-    if (!rawRes.ok) {
-      throw new Error(`HTTP ${rawRes.status}`);
-    }
+    if (!rawRes.ok) throw new Error(`HTTP ${rawRes.status}`);
     const text = await rawRes.text();
     const entries = parseVrsMarkdown(text);
     console.log(`[sync:live] Loaded ${entries.length} Valve VRS ratings.`);
@@ -246,25 +246,105 @@ function buildVrsLookup(vrsEntries) {
 }
 
 function lookupVrsForTeam(opponent, vrsLookup, aliasOverrides) {
+  if (!opponent) return null;
   const rawCandidates = [opponent.name, opponent.slug, opponent.acronym].filter(Boolean);
-  const expanded = [];
+  const priorityKeys = [];
+  const rawKeys = [];
 
   for (const c of rawCandidates) {
     const norm = normalizeKey(c);
-    expanded.push(norm);
     if (aliasOverrides.has(norm)) {
-      expanded.push(normalizeKey(aliasOverrides.get(norm)));
+      priorityKeys.push(normalizeKey(aliasOverrides.get(norm)));
     }
+    rawKeys.push(norm);
   }
 
-  for (const key of expanded) {
+  const ordered = [...priorityKeys, ...rawKeys];
+  for (const key of ordered) {
     if (vrsLookup.exact.has(key)) return vrsLookup.exact.get(key);
   }
-  for (const key of expanded) {
+  for (const key of ordered) {
     const s = stripOrgWords(key);
     if (s && vrsLookup.stripped.has(s)) return vrsLookup.stripped.get(s);
   }
   return null;
+}
+
+/**
+ * Fetches a team's finished matches during the 60 days BEFORE activeWindow.startDate
+ * and calculates an opponent-VRS-adjusted, format-weighted form shift capped at +/-35 Elo.
+ */
+async function computePreMajor60DayForm(
+  pandaTeamId,
+  teamVrs,
+  startDate,
+  vrsLookup,
+  aliasOverrides,
+  token,
+) {
+  const endTs = Date.parse(`${startDate}T00:00:00Z`);
+  if (Number.isNaN(endTs)) return { formElo: 0, matchCount: 0 };
+
+  const startTs = endTs - 60 * 24 * 60 * 60 * 1000;
+  const startIso = new Date(startTs).toISOString();
+  const endIso = new Date(endTs - 1000).toISOString();
+
+  try {
+    const recent = await fetchPandaScore(
+      `/csgo/matches/past?filter[opponent_id]=${pandaTeamId}&range[begin_at]=${encodeURIComponent(
+        `${startIso},${endIso}`,
+      )}&sort=-begin_at&per_page=25`,
+      token,
+    );
+
+    if (!Array.isArray(recent) || recent.length === 0) {
+      return { formElo: 0, matchCount: 0 };
+    }
+
+    let weightedResidual = 0;
+    let totalWeight = 0;
+    let counted = 0;
+
+    for (const m of recent) {
+      if (m.status !== 'finished' || !m.winner_id || m.forfeit) continue;
+      const oppEntry = (m.opponents ?? []).find((o) => o?.opponent?.id !== pandaTeamId);
+      const opponent = oppEntry?.opponent;
+      if (!opponent) continue;
+
+      const oppVrsEntry = lookupVrsForTeam(opponent, vrsLookup, aliasOverrides);
+      const oppVrs = oppVrsEntry?.points ?? 1400;
+
+      // Ignore low-tier stomps (>350 Elo below the team) that add noise rather than signal
+      if (teamVrs - oppVrs > 350 && !oppVrsEntry) continue;
+
+      const expected = 1 / (1 + Math.pow(10, (oppVrs - teamVrs) / 400));
+      const actual = m.winner_id === pandaTeamId ? 1 : 0;
+
+      const fmtWeight = m.number_of_games >= 5 ? 1.2 : m.number_of_games >= 3 ? 1.0 : 0.5;
+      const matchTs = matchTimestamp(m);
+      const daysAgo = Math.max(0, (endTs - matchTs) / (24 * 60 * 60 * 1000));
+      // Exponential recency decay: matches 1 week ago weigh ~2x more than 55 days ago
+      const recencyWeight = Math.exp(-daysAgo / 45);
+      const w = fmtWeight * recencyWeight;
+
+      weightedResidual += (actual - expected) * w;
+      totalWeight += w;
+      counted += 1;
+    }
+
+    if (counted === 0 || totalWeight <= 0) {
+      return { formElo: 0, matchCount: 0 };
+    }
+
+    // Shrink small samples toward 0 (prior weight = 5) and cap tightly at [-35, +35]
+    const shrunkMean = weightedResidual / (totalWeight + 5);
+    const rawElo = Math.round(shrunkMean * 95);
+    const clamped = Math.max(-35, Math.min(35, rawElo));
+
+    return { formElo: clamped, matchCount: counted };
+  } catch {
+    return { formElo: 0, matchCount: 0 };
+  }
 }
 
 function computeSwissOrder(matches, initialSeeds) {
@@ -438,7 +518,7 @@ function classifyPlayoffRound(psMatch) {
 async function main() {
   const tournament = JSON.parse(await fs.readFile(DATA_PATH, 'utf8'));
 
-  if (!FORCE && !isWithinActiveWindow(tournament.activeWindow)) {
+  if (!FORCE && !REFRESH_FORM && !isWithinActiveWindow(tournament.activeWindow)) {
     console.log(
       `[sync:live] Outside activeWindow (${tournament.activeWindow.startDate}..${tournament.activeWindow.endDate}). Pass --force to override.`,
     );
@@ -451,7 +531,6 @@ async function main() {
     process.exit(1);
   }
 
-  // Load tiny name-override map for sponsor rebrands
   const aliasRaw = JSON.parse(await fs.readFile(ALIAS_PATH, 'utf8'));
   const aliasOverrides = new Map();
   for (const [k, v] of Object.entries(aliasRaw)) {
@@ -460,15 +539,9 @@ async function main() {
     }
   }
 
-  // Preserve manual rosterPenaltyElo adjustments if any existed
-  const previousPenalties = new Map();
-  for (const [id, team] of Object.entries(tournament.teams ?? {})) {
-    if (typeof team?.rosterPenaltyElo === 'number') {
-      previousPenalties.set(id, team.rosterPenaltyElo);
-    }
-  }
+  // Preserve cached pre-Major form & manual roster penalties across 15-minute runs
+  const previousTeams = tournament.teams ?? {};
 
-  // 1. Resolve PandaScore series & fetch tournaments + all paginated matches + Valve VRS in parallel
   const configuredIds = tournament.pandascore?.tournamentIds ?? {};
   const tournamentIdList = Object.values(configuredIds).filter(Boolean);
   let serieId = null;
@@ -505,7 +578,6 @@ async function main() {
 
   const vrsLookup = buildVrsLookup(vrsEntries);
 
-  // Map discovered PandaScore tournament IDs per stage
   const stageTournamentIds = { ...configuredIds };
   const stageTeamSets = {
     stage1: new Set(),
@@ -520,7 +592,6 @@ async function main() {
     playoffs: [],
   };
 
-  // Canonical team registry keyed by PandaScore opponent ID -> internal team ID
   const pandaIdToTeamId = new Map();
   const discoveredOpponents = new Map();
 
@@ -542,7 +613,6 @@ async function main() {
     return teamId;
   };
 
-  // Discover stage rosters from PandaScore tournaments endpoint
   for (const psT of psTournaments) {
     const stageId = inferStageId(psT, stageTournamentIds);
     if (!stageId) continue;
@@ -552,7 +622,6 @@ async function main() {
     }
   }
 
-  // Group valid matches and register any opponents seen in matches
   for (const psMatch of psMatches) {
     if (isExcludedMatch(psMatch)) continue;
     const stageId = inferStageId(psMatch, stageTournamentIds);
@@ -564,11 +633,13 @@ async function main() {
     groupedMatches[stageId].push(psMatch);
   }
 
-  // 2. Build dynamic `teams` dictionary from discovered opponents + Valve VRS
+  // Build dynamic teams dictionary + cached 60-Day Pre-Major Form
   const dynamicTeams = {};
   const unmatchedVrs = [];
+  const teamsNeedingForm = [];
 
   for (const [teamId, opp] of discoveredOpponents.entries()) {
+    const prev = previousTeams[teamId];
     const vrs = lookupVrsForTeam(opp, vrsLookup, aliasOverrides);
     if (!vrs && vrsEntries.length > 0) {
       unmatchedVrs.push(opp.name);
@@ -584,16 +655,53 @@ async function main() {
       name: opp.name || teamId.toUpperCase(),
       shortName: makeShortName(opp),
       logo: opp.image_url || undefined,
-      preMajorVrs: vrs?.points ?? 1550,
-      vrsRank: vrs?.rank ?? 99,
+      preMajorVrs: vrs?.points ?? prev?.preMajorVrs ?? 1550,
+      vrsRank: vrs?.rank ?? prev?.vrsRank ?? 99,
       entryStage,
     };
 
-    if (previousPenalties.has(teamId)) {
-      teamObj.rosterPenaltyElo = previousPenalties.get(teamId);
+    if (typeof prev?.rosterPenaltyElo === 'number') {
+      teamObj.rosterPenaltyElo = prev.rosterPenaltyElo;
+    }
+
+    if (!REFRESH_FORM && prev?.preMajorFormSyncedAt && typeof prev.preMajorFormElo === 'number') {
+      teamObj.preMajorFormElo = prev.preMajorFormElo;
+      teamObj.preMajorFormMatches = prev.preMajorFormMatches ?? 0;
+      teamObj.preMajorFormSyncedAt = prev.preMajorFormSyncedAt;
+    } else {
+      teamsNeedingForm.push({ teamId, pandaTeamId: opp.id, teamObj });
     }
 
     dynamicTeams[teamId] = teamObj;
+  }
+
+  // Fetch 60-day pre-Major form in batches of 6 (only when missing or --refresh-form)
+  if (teamsNeedingForm.length > 0 && tournament.activeWindow?.startDate) {
+    console.log(
+      `[sync:live] Computing 60-day pre-Major form for ${teamsNeedingForm.length} team(s)...`,
+    );
+    const nowIso = new Date().toISOString();
+    const BATCH = 6;
+
+    for (let i = 0; i < teamsNeedingForm.length; i += BATCH) {
+      const slice = teamsNeedingForm.slice(i, i + BATCH);
+      await Promise.all(
+        slice.map(async ({ pandaTeamId, teamObj }) => {
+          const { formElo, matchCount } = await computePreMajor60DayForm(
+            pandaTeamId,
+            teamObj.preMajorVrs,
+            tournament.activeWindow.startDate,
+            vrsLookup,
+            aliasOverrides,
+            token,
+          );
+          teamObj.preMajorFormElo = formElo;
+          teamObj.preMajorFormMatches = matchCount;
+          teamObj.preMajorFormSyncedAt = nowIso;
+        }),
+      );
+    }
+    console.log('[sync:live] Cached 60-day pre-Major form onto all discovered teams.');
   }
 
   if (unmatchedVrs.length > 0) {
@@ -610,7 +718,7 @@ async function main() {
       return (tA?.vrsRank ?? 99) - (tB?.vrsRank ?? 99);
     });
 
-  // 3. Reconstruct Swiss Stages 1, 2, 3 chronologically with exact rounds (1-5) & buckets
+  // Reconstruct Swiss Stages 1, 2, 3 chronologically
   const stageFinishOrder = {};
 
   for (const stageId of ['stage1', 'stage2', 'stage3']) {
@@ -618,7 +726,6 @@ async function main() {
     const teamSet = stageTeamSets[stageId];
     const stageMatches = groupedMatches[stageId];
 
-    // Derive initial seeds dynamically (Direct Invites #1-#8 by VRS + Qualifiers #9-#16 by prior finish)
     if (stageId === 'stage1') {
       stage.initialSeeds = sortByVrs(teamSet);
     } else if (stageId === 'stage2') {
@@ -653,7 +760,6 @@ async function main() {
       stage.initialSeeds = [...direct, ...qualifiers];
     }
 
-    // Sort finished matches before live/upcoming, then chronologically by begin_at/scheduled_at
     stageMatches.sort((a, b) => {
       const finA = a.status === 'finished' ? 0 : 1;
       const finB = b.status === 'finished' ? 0 : 1;
@@ -739,7 +845,7 @@ async function main() {
     );
   }
 
-  // 4. Dynamically build the 7-match Playoff bracket (QF1..QF4, SF1..SF2, GF)
+  // Build Playoff bracket dynamically
   const playoffs = tournament.stages.playoffs;
   const poMatches = groupedMatches.playoffs.slice().sort((a, b) => {
     const diff = matchTimestamp(a) - matchTimestamp(b);
@@ -773,7 +879,6 @@ async function main() {
     else if (gfList.length < 1) gfList.push(m);
   }
 
-  // Align QF slots to SF sides if SF teams are already known
   const skeleton = createPlayoffSkeleton();
   const byId = new Map(skeleton.map((m) => [m.id, m]));
 
@@ -815,7 +920,6 @@ async function main() {
   ['po-sf1', 'po-sf2'].forEach((id, idx) => hydrateSlot(byId.get(id), sfList[idx]));
   hydrateSlot(byId.get('po-gf'), gfList[0]);
 
-  // Propagate completed QF/SF winners into downstream Playoff slots if not yet filled by API
   for (const slot of skeleton) {
     if (slot.locked && slot.winnerId && slot.feedsInto) {
       const next = byId.get(slot.feedsInto.matchId);
@@ -831,7 +935,6 @@ async function main() {
     `[sync:live] Playoffs: ${playoffs.initialSeeds.length} teams, ${poMatches.length} synced match(es).`,
   );
 
-  // 5. Recompute stage statuses automatically
   for (const stage of Object.values(tournament.stages)) {
     const playedOrScheduled = stage.matches.filter((m) => m.teamAId && m.teamBId);
     if (playedOrScheduled.length === 0) {

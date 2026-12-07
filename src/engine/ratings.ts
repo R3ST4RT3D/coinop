@@ -1,4 +1,5 @@
 import type {
+  MapPoolDataset,
   MatchFormat,
   ModelMode,
   StageId,
@@ -6,10 +7,13 @@ import type {
   TournamentData,
   TournamentMatch,
 } from '../types/tournament';
+import { predictVetoAndWinProb, type VetoPrediction } from './veto';
 
 export interface TeamRating {
   teamId: string;
   baseRating: number;
+  preMajorFormElo: number;
+  majorMomentumElo: number;
   liveRating: number;
   activeRating: number;
   formDelta: number;
@@ -80,8 +84,41 @@ export function matchWinProbability(
   if (format === 'BO3') {
     return p * p * (3 - 2 * p);
   }
-  // Exact binomial BO5: first to 3 maps
   return p * p * p * (10 - 15 * p + 6 * p * p);
+}
+
+/**
+ * Unified matchup win-probability entry point shared by the Monte Carlo worker
+ * and UI match cards so displayed odds always match simulated odds.
+ */
+export function seriesWinProbability(
+  teamAId: string | null,
+  teamBId: string | null,
+  ratingA: number,
+  ratingB: number,
+  format: MatchFormat,
+  mode: ModelMode,
+  mapPools?: MapPoolDataset | null,
+  higherSeedIsA = true,
+): VetoPrediction {
+  if (mode === 'pre-major' || !teamAId || !teamBId || !mapPools) {
+    return {
+      winProbA: matchWinProbability(ratingA, ratingB, format),
+      maps: [],
+      mapWinProbsA: [],
+      usedVeto: false,
+    };
+  }
+
+  return predictVetoAndWinProb(
+    teamAId,
+    teamBId,
+    ratingA,
+    ratingB,
+    format,
+    mapPools,
+    higherSeedIsA,
+  );
 }
 
 export function computeTeamRatings(
@@ -93,12 +130,16 @@ export function computeTeamRatings(
 
   for (const team of Object.values(tournament.teams)) {
     const base = team.preMajorVrs + (team.rosterPenaltyElo ?? 0);
+    const form60 = mode === 'live' ? (team.preMajorFormElo ?? 0) : 0;
+
     ratings[team.id] = {
       teamId: team.id,
       baseRating: base,
-      liveRating: base,
-      activeRating: base,
-      formDelta: 0,
+      preMajorFormElo: form60,
+      majorMomentumElo: 0,
+      liveRating: base + form60,
+      activeRating: base + form60,
+      formDelta: Math.round(form60),
       warmupBonus: 0,
       matchesPlayed: 0,
     };
@@ -132,6 +173,8 @@ export function computeTeamRatings(
 
       rA.liveRating += shift;
       rB.liveRating -= shift;
+      rA.majorMomentumElo += shift;
+      rB.majorMomentumElo -= shift;
       rA.matchesPlayed += 1;
       rB.matchesPlayed += 1;
     }
@@ -141,6 +184,7 @@ export function computeTeamRatings(
     const entry = ratings[team.id];
     const warmup = getWarmupBonus(team, targetStageId);
     entry.warmupBonus = warmup;
+    entry.majorMomentumElo = Math.round(entry.majorMomentumElo);
     entry.formDelta = Math.round(entry.liveRating - entry.baseRating);
     entry.activeRating = entry.liveRating + warmup;
   }

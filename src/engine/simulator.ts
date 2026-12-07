@@ -1,10 +1,12 @@
 import type {
+  MapPoolDataset,
+  ModelMode,
   PlayoffPickEmCard,
   StageConfig,
   SwissPickEmCard,
   TournamentMatch,
 } from '../types/tournament';
-import { matchWinProbability, type TeamRating } from './ratings';
+import { seriesWinProbability, type TeamRating } from './ratings';
 import { pairSwissPool } from './swiss';
 
 export interface SwissTeamOdds {
@@ -12,8 +14,8 @@ export interface SwissTeamOdds {
   p30: number;
   p31: number;
   p32: number;
-  pAdvance: number; // Strictly 3-1 + 3-2 (CS2 Pick'Em Advance bucket)
-  pQualify: number; // 3-0 + 3-1 + 3-2
+  pAdvance: number;
+  pQualify: number;
   p23: number;
   p13: number;
   p03: number;
@@ -45,7 +47,6 @@ export interface PlayoffSimulationResult {
   twoOfThreeProb: number;
 }
 
-// Outcome codes stored per simulation in a compact Uint8Array
 const OUTCOME_3_0 = 0;
 const OUTCOME_3_1 = 1;
 const OUTCOME_3_2 = 2;
@@ -116,34 +117,27 @@ function evaluateSwissCardOnMatrix(
   };
 }
 
-/**
- * Finds the highest P(score >= 5) CS2 Pick'Em card using strict bucket scoring
- * via marginal initialization + swap refinement over the simulated outcome matrix.
- */
 function optimizeSwissCard(
   matrix: Uint8Array,
   iterations: number,
   teamIds: string[],
   teamOdds: Record<string, SwissTeamOdds>,
 ): { card: SwissPickEmCard; passProb: number } {
-  // Use a subsample of up to 3,000 runs during local search for <10ms latency
   const evalRuns = Math.min(iterations, 3000);
-
-  // Role per team index: 0 = unused, 1 = 3-0, 2 = advance (3-1/3-2), 3 = 0-3
   const role = new Int8Array(16);
 
   const by30 = teamIds
     .map((id, idx) => ({ idx, p: teamOdds[id].p30 }))
     .sort((a, b) => b.p - a.p);
-  role[by30[0].idx] = 1;
-  role[by30[1].idx] = 1;
+  if (by30[0]) role[by30[0].idx] = 1;
+  if (by30[1]) role[by30[1].idx] = 1;
 
   const by03 = teamIds
     .map((id, idx) => ({ idx, p: teamOdds[id].p03 }))
     .filter((item) => role[item.idx] === 0)
     .sort((a, b) => b.p - a.p);
-  role[by03[0].idx] = 3;
-  role[by03[1].idx] = 3;
+  if (by03[0]) role[by03[0].idx] = 3;
+  if (by03[1]) role[by03[1].idx] = 3;
 
   const byAdv = teamIds
     .map((id, idx) => ({ idx, p: teamOdds[id].pAdvance }))
@@ -236,7 +230,8 @@ function optimizeSwissCard(
 export interface SimulateSwissOptions {
   stage: StageConfig;
   ratings: Record<string, TeamRating>;
-  /** Set to empty object for real-only Pick'Em Pass %, or pass user picks for conditional odds. */
+  modelMode?: ModelMode;
+  mapPools?: MapPoolDataset | null;
   fixedMatches?: TournamentMatch[];
   card?: SwissPickEmCard | null;
   seedOverride?: string[];
@@ -247,6 +242,8 @@ export function simulateSwissStage(options: SimulateSwissOptions): SwissSimulati
   const {
     stage,
     ratings,
+    modelMode = 'live',
+    mapPools = null,
     fixedMatches = stage.matches,
     card = null,
     seedOverride,
@@ -256,27 +253,62 @@ export function simulateSwissStage(options: SimulateSwissOptions): SwissSimulati
   const teamIds = (
     seedOverride && seedOverride.length === 16 ? seedOverride : stage.initialSeeds
   ).slice(0, 16);
-  const teamIndexById = new Map(teamIds.map((id, idx) => [id, idx]));
 
-  // Precompute win probability matrices for defaultFormat and deciderFormat
+  if (teamIds.length < 16) {
+    return {
+      iterations: 0,
+      teamOdds: {},
+      recommendedCard: {
+        threeZero: [null, null],
+        advance: [null, null, null, null, null, null],
+        zeroThree: [null, null],
+      },
+      recommendedPassProb: 0,
+      cardPassProb: 0,
+      cardExpectedHits: 0,
+    };
+  }
+
+  const teamIndexById = new Map(teamIds.map((id, idx) => [id, idx]));
   const probDefault = new Float64Array(256);
   const probDecider = new Float64Array(256);
 
+  // Precompute all 16x15 veto-adjusted matchup odds once before the 10k loop
   for (let i = 0; i < 16; i += 1) {
-    const rA = ratings[teamIds[i]]?.activeRating ?? 1600;
+    const idA = teamIds[i];
+    const rA = ratings[idA]?.activeRating ?? 1600;
     for (let j = 0; j < 16; j += 1) {
       if (i === j) continue;
-      const rB = ratings[teamIds[j]]?.activeRating ?? 1600;
-      probDefault[i * 16 + j] = matchWinProbability(rA, rB, stage.defaultFormat);
-      probDecider[i * 16 + j] = matchWinProbability(rA, rB, stage.deciderFormat);
+      const idB = teamIds[j];
+      const rB = ratings[idB]?.activeRating ?? 1600;
+      const higherSeedIsA = i < j;
+      probDefault[i * 16 + j] = seriesWinProbability(
+        idA,
+        idB,
+        rA,
+        rB,
+        stage.defaultFormat,
+        modelMode,
+        mapPools,
+        higherSeedIsA,
+      ).winProbA;
+      probDecider[i * 16 + j] = seriesWinProbability(
+        idA,
+        idB,
+        rA,
+        rB,
+        stage.deciderFormat,
+        modelMode,
+        mapPools,
+        higherSeedIsA,
+      ).winProbA;
     }
   }
 
-  // Group fixed matches (scheduled or resolved) by round
   interface IndexedFixedMatch {
     a: number;
     b: number;
-    winner: number; // -1 if scheduled but not yet decided
+    winner: number;
     isDecider: boolean;
   }
 
@@ -302,7 +334,7 @@ export function simulateSwissStage(options: SimulateSwissOptions): SwissSimulati
   const outcomeMatrix = new Uint8Array(iterations * 16);
   const counts = new Int32Array(16 * 6);
   const rng = createPrng(
-    hashSeed(`${stage.id}:${teamIds.join(',')}:${fixedMatches.length}:${iterations}`),
+    hashSeed(`${stage.id}:${modelMode}:${teamIds.join(',')}:${fixedMatches.length}:${iterations}`),
   );
 
   const wins = new Int8Array(16);
@@ -319,7 +351,6 @@ export function simulateSwissStage(options: SimulateSwissOptions): SwissSimulati
     for (let round = 1; round <= 5; round += 1) {
       scheduledInRound.fill(0);
 
-      // 1. Apply fixed/real matches for this round when both teams are still active
       const roundFixed = fixedByRound[round];
       for (let f = 0; f < roundFixed.length; f += 1) {
         const fm = roundFixed[f];
@@ -341,8 +372,7 @@ export function simulateSwissStage(options: SimulateSwissOptions): SwissSimulati
 
         let winner = fm.winner;
         if (winner === -1) {
-          const isDecider =
-            fm.isDecider || wins[fm.a] === 2 || losses[fm.a] === 2;
+          const isDecider = fm.isDecider || wins[fm.a] === 2 || losses[fm.a] === 2;
           const p = isDecider
             ? probDecider[fm.a * 16 + fm.b]
             : probDefault[fm.a * 16 + fm.b];
@@ -358,7 +388,6 @@ export function simulateSwissStage(options: SimulateSwissOptions): SwissSimulati
         }
       }
 
-      // 2. Pair and simulate remaining active teams in this round
       if (round === 1) {
         const remainingR1: number[] = [];
         for (let i = 0; i < 16; i += 1) {
@@ -381,7 +410,6 @@ export function simulateSwissStage(options: SimulateSwissOptions): SwissSimulati
           }
         }
       } else {
-        // Recompute Buchholz for active teams
         for (let i = 0; i < 16; i += 1) {
           if (wins[i] >= 3 || losses[i] >= 3 || scheduledInRound[i]) continue;
           let bh = 0;
@@ -394,7 +422,6 @@ export function simulateSwissStage(options: SimulateSwissOptions): SwissSimulati
           buchholz[i] = bh;
         }
 
-        // Group active unscheduled teams by (wins, losses) bucket
         const pools = new Map<number, number[]>();
         for (let i = 0; i < 16; i += 1) {
           if (wins[i] >= 3 || losses[i] >= 3 || scheduledInRound[i]) continue;
@@ -407,7 +434,7 @@ export function simulateSwissStage(options: SimulateSwissOptions): SwissSimulati
         for (const pool of pools.values()) {
           pool.sort((a, b) => {
             if (buchholz[b] !== buchholz[a]) return buchholz[b] - buchholz[a];
-            return a - b; // initialSeed ASC
+            return a - b;
           });
 
           const pairs = pairSwissPool(pool, (a, b) => (playedMask[a] & (1 << b)) !== 0);
@@ -430,7 +457,6 @@ export function simulateSwissStage(options: SimulateSwissOptions): SwissSimulati
       }
     }
 
-    // Record outcomes for all 16 teams
     const base = run * 16;
     for (let i = 0; i < 16; i += 1) {
       let code = OUTCOME_0_3;
@@ -492,12 +518,33 @@ export function simulateSwissStage(options: SimulateSwissOptions): SwissSimulati
 export interface SimulatePlayoffsOptions {
   matches: TournamentMatch[];
   ratings: Record<string, TeamRating>;
+  modelMode?: ModelMode;
+  mapPools?: MapPoolDataset | null;
   card?: PlayoffPickEmCard | null;
   iterations?: number;
 }
 
+function dedupeCandidates(list: number[]): number[] {
+  const seen = new Set<number>();
+  const out: number[] = [];
+  for (const v of list) {
+    if (!seen.has(v)) {
+      seen.add(v);
+      out.push(v);
+    }
+  }
+  return out.length > 0 ? out : [-1];
+}
+
 export function simulatePlayoffs(options: SimulatePlayoffsOptions): PlayoffSimulationResult {
-  const { matches, ratings, card = null, iterations = 10000 } = options;
+  const {
+    matches,
+    ratings,
+    modelMode = 'live',
+    mapPools = null,
+    card = null,
+    iterations = 10000,
+  } = options;
 
   const byBucket = new Map(matches.map((m) => [m.bucket, m]));
   const qfBuckets = ['QF1', 'QF2', 'QF3', 'QF4'] as const;
@@ -508,154 +555,285 @@ export function simulatePlayoffs(options: SimulatePlayoffsOptions): PlayoffSimul
     if (m.teamBId) teamSet.add(m.teamBId);
   }
 
-  const sfHits = new Map<string, number>();
-  const gfHits = new Map<string, number>();
-  const champHits = new Map<string, number>();
-  for (const id of teamSet) {
-    sfHits.set(id, 0);
-    gfHits.set(id, 0);
-    champHits.set(id, 0);
+  const teamList = Array.from(teamSet);
+  const n = teamList.length;
+  const teamIndexById = new Map(teamList.map((id, idx) => [id, idx]));
+  const toIdx = (id: string | null | undefined): number =>
+    id ? (teamIndexById.get(id) ?? -1) : -1;
+  const toId = (idx: number): string | null => (idx >= 0 ? (teamList[idx] ?? null) : null);
+
+  if (n === 0) {
+    return {
+      iterations: 0,
+      teamOdds: {},
+      recommendedCard: {
+        qfWinners: [null, null, null, null],
+        sfWinners: [null, null],
+        champion: null,
+      },
+      qfPassProb: 0,
+      sfPassProb: 0,
+      gfPassProb: 0,
+      twoOfThreeProb: 0,
+    };
   }
 
-  const winProb = (a: string, b: string, format: 'BO3' | 'BO5'): number => {
-    const rA = ratings[a]?.activeRating ?? 1600;
-    const rB = ratings[b]?.activeRating ?? 1600;
-    return matchWinProbability(rA, rB, format);
-  };
-
-  // Build recommended Playoff bracket deterministically by highest win probability
-  const recQF: [string | null, string | null, string | null, string | null] = [
-    null,
-    null,
-    null,
-    null,
-  ];
-  qfBuckets.forEach((b, idx) => {
-    const m = byBucket.get(b);
-    if (!m?.teamAId || !m?.teamBId) return;
-    if (m.winnerId) {
-      recQF[idx] = m.winnerId;
-    } else {
-      recQF[idx] = winProb(m.teamAId, m.teamBId, 'BO3') >= 0.5 ? m.teamAId : m.teamBId;
+  // Precompute BO3 and BO5 veto-adjusted matrices once before Monte Carlo loop
+  const bo3Matrix = new Float64Array(n * n);
+  const bo5Matrix = new Float64Array(n * n);
+  for (let i = 0; i < n; i += 1) {
+    const idA = teamList[i];
+    const rA = ratings[idA]?.activeRating ?? 1600;
+    for (let j = 0; j < n; j += 1) {
+      if (i === j) continue;
+      const idB = teamList[j];
+      const rB = ratings[idB]?.activeRating ?? 1600;
+      const higherSeedIsA = rA >= rB;
+      bo3Matrix[i * n + j] = seriesWinProbability(
+        idA,
+        idB,
+        rA,
+        rB,
+        'BO3',
+        modelMode,
+        mapPools,
+        higherSeedIsA,
+      ).winProbA;
+      bo5Matrix[i * n + j] = seriesWinProbability(
+        idA,
+        idB,
+        rA,
+        rB,
+        'BO5',
+        modelMode,
+        mapPools,
+        higherSeedIsA,
+      ).winProbA;
     }
-  });
+  }
 
   const sf1Real = byBucket.get('SF1');
   const sf2Real = byBucket.get('SF2');
   const gfReal = byBucket.get('GF');
 
-  const sf1A = sf1Real?.teamAId ?? recQF[0];
-  const sf1B = sf1Real?.teamBId ?? recQF[1];
-  const recSF1 =
-    sf1Real?.winnerId ??
-    (sf1A && sf1B ? (winProb(sf1A, sf1B, 'BO3') >= 0.5 ? sf1A : sf1B) : null);
+  const outcomes = new Int8Array(iterations * 7);
+  const sfHits = new Int32Array(n);
+  const gfHits = new Int32Array(n);
+  const champHits = new Int32Array(n);
 
-  const sf2A = sf2Real?.teamAId ?? recQF[2];
-  const sf2B = sf2Real?.teamBId ?? recQF[3];
-  const recSF2 =
-    sf2Real?.winnerId ??
-    (sf2A && sf2B ? (winProb(sf2A, sf2B, 'BO3') >= 0.5 ? sf2A : sf2B) : null);
+  const qfResolved = qfBuckets.map((b) => {
+    const m = byBucket.get(b);
+    return {
+      a: toIdx(m?.teamAId),
+      b: toIdx(m?.teamBId),
+      winner: toIdx(m?.winnerId),
+    };
+  });
 
-  const gfA = gfReal?.teamAId ?? recSF1;
-  const gfB = gfReal?.teamBId ?? recSF2;
-  const recChamp =
-    gfReal?.winnerId ??
-    (gfA && gfB ? (winProb(gfA, gfB, 'BO5') >= 0.5 ? gfA : gfB) : null);
+  const sf1AInit = toIdx(sf1Real?.teamAId);
+  const sf1BInit = toIdx(sf1Real?.teamBId);
+  const sf1WinInit = toIdx(sf1Real?.winnerId);
 
-  const recommendedCard: PlayoffPickEmCard = {
-    qfWinners: recQF,
-    sfWinners: [recSF1, recSF2],
-    champion: recChamp,
-  };
+  const sf2AInit = toIdx(sf2Real?.teamAId);
+  const sf2BInit = toIdx(sf2Real?.teamBId);
+  const sf2WinInit = toIdx(sf2Real?.winnerId);
 
-  const activeCard = card ?? recommendedCard;
-  const rng = createPrng(hashSeed(`playoffs:${Array.from(teamSet).join(',')}:${iterations}`));
+  const gfAInit = toIdx(gfReal?.teamAId);
+  const gfBInit = toIdx(gfReal?.teamBId);
+  const gfWinInit = toIdx(gfReal?.winnerId);
 
-  let qfPassCount = 0;
-  let sfPassCount = 0;
-  let gfPassCount = 0;
-  let twoOfThreeCount = 0;
+  const rng = createPrng(hashSeed(`playoffs:${modelMode}:${teamList.join(',')}:${iterations}`));
 
   for (let run = 0; run < iterations; run += 1) {
-    const qfWin: Array<string | null> = [null, null, null, null];
+    const base = run * 7;
+    const qfWin = [-1, -1, -1, -1];
 
     for (let i = 0; i < 4; i += 1) {
-      const m = byBucket.get(qfBuckets[i]);
-      if (!m?.teamAId || !m?.teamBId) continue;
-      if (m.winnerId) {
-        qfWin[i] = m.winnerId;
-      } else {
-        qfWin[i] = rng() < winProb(m.teamAId, m.teamBId, 'BO3') ? m.teamAId : m.teamBId;
+      const q = qfResolved[i];
+      if (q.winner >= 0) {
+        qfWin[i] = q.winner;
+      } else if (q.a >= 0 && q.b >= 0) {
+        qfWin[i] = rng() < bo3Matrix[q.a * n + q.b] ? q.a : q.b;
       }
-      if (qfWin[i]) {
-        sfHits.set(qfWin[i]!, (sfHits.get(qfWin[i]!) ?? 0) + 1);
-      }
+      outcomes[base + i] = qfWin[i];
+      if (qfWin[i] >= 0) sfHits[qfWin[i]] += 1;
     }
 
-    const s1A = sf1Real?.teamAId ?? qfWin[0];
-    const s1B = sf1Real?.teamBId ?? qfWin[1];
-    let sf1Win: string | null = sf1Real?.winnerId ?? null;
-    if (!sf1Win && s1A && s1B) {
-      sf1Win = rng() < winProb(s1A, s1B, 'BO3') ? s1A : s1B;
+    const s1A = sf1AInit >= 0 ? sf1AInit : qfWin[0];
+    const s1B = sf1BInit >= 0 ? sf1BInit : qfWin[1];
+    let sf1Win = sf1WinInit;
+    if (sf1Win < 0 && s1A >= 0 && s1B >= 0) {
+      sf1Win = rng() < bo3Matrix[s1A * n + s1B] ? s1A : s1B;
     }
 
-    const s2A = sf2Real?.teamAId ?? qfWin[2];
-    const s2B = sf2Real?.teamBId ?? qfWin[3];
-    let sf2Win: string | null = sf2Real?.winnerId ?? null;
-    if (!sf2Win && s2A && s2B) {
-      sf2Win = rng() < winProb(s2A, s2B, 'BO3') ? s2A : s2B;
+    const s2A = sf2AInit >= 0 ? sf2AInit : qfWin[2];
+    const s2B = sf2BInit >= 0 ? sf2BInit : qfWin[3];
+    let sf2Win = sf2WinInit;
+    if (sf2Win < 0 && s2A >= 0 && s2B >= 0) {
+      sf2Win = rng() < bo3Matrix[s2A * n + s2B] ? s2A : s2B;
     }
 
-    if (sf1Win) gfHits.set(sf1Win, (gfHits.get(sf1Win) ?? 0) + 1);
-    if (sf2Win) gfHits.set(sf2Win, (gfHits.get(sf2Win) ?? 0) + 1);
+    outcomes[base + 4] = sf1Win;
+    outcomes[base + 5] = sf2Win;
+    if (sf1Win >= 0) gfHits[sf1Win] += 1;
+    if (sf2Win >= 0) gfHits[sf2Win] += 1;
 
-    const fA = gfReal?.teamAId ?? sf1Win;
-    const fB = gfReal?.teamBId ?? sf2Win;
-    let champ: string | null = gfReal?.winnerId ?? null;
-    if (!champ && fA && fB) {
-      champ = rng() < winProb(fA, fB, 'BO5') ? fA : fB;
+    const fA = gfAInit >= 0 ? gfAInit : sf1Win;
+    const fB = gfBInit >= 0 ? gfBInit : sf2Win;
+    let champ = gfWinInit;
+    if (champ < 0 && fA >= 0 && fB >= 0) {
+      champ = rng() < bo5Matrix[fA * n + fB] ? fA : fB;
     }
-    if (champ) champHits.set(champ, (champHits.get(champ) ?? 0) + 1);
 
-    // Evaluate Valve Playoff Pick'Em challenges: QF >= 2/4, SF >= 1/2, GF === 1/1
-    let qfCorrect = 0;
-    for (let i = 0; i < 4; i += 1) {
-      if (activeCard.qfWinners[i] && activeCard.qfWinners[i] === qfWin[i]) {
-        qfCorrect += 1;
-      }
-    }
-    let sfCorrect = 0;
-    if (activeCard.sfWinners[0] && activeCard.sfWinners[0] === sf1Win) sfCorrect += 1;
-    if (activeCard.sfWinners[1] && activeCard.sfWinners[1] === sf2Win) sfCorrect += 1;
-    const gfCorrect = activeCard.champion !== null && activeCard.champion === champ ? 1 : 0;
-
-    const qfPassed = qfCorrect >= 2 ? 1 : 0;
-    const sfPassed = sfCorrect >= 1 ? 1 : 0;
-    qfPassCount += qfPassed;
-    sfPassCount += sfPassed;
-    gfPassCount += gfCorrect;
-    if (qfPassed + sfPassed + gfCorrect >= 2) {
-      twoOfThreeCount += 1;
-    }
+    outcomes[base + 6] = champ;
+    if (champ >= 0) champHits[champ] += 1;
   }
 
   const teamOdds: Record<string, PlayoffTeamOdds> = {};
-  for (const id of teamSet) {
-    teamOdds[id] = {
-      teamId: id,
-      makeSF: (sfHits.get(id) ?? 0) / iterations,
-      makeGF: (gfHits.get(id) ?? 0) / iterations,
-      champion: (champHits.get(id) ?? 0) / iterations,
+  for (let i = 0; i < n; i += 1) {
+    teamOdds[teamList[i]] = {
+      teamId: teamList[i],
+      makeSF: sfHits[i] / iterations,
+      makeGF: gfHits[i] / iterations,
+      champion: champHits[i] / iterations,
     };
   }
+
+  const evalCard = (
+    pQ0: number,
+    pQ1: number,
+    pQ2: number,
+    pQ3: number,
+    pS0: number,
+    pS1: number,
+    pC: number,
+  ) => {
+    let qfPass = 0;
+    let sfPass = 0;
+    let gfPass = 0;
+    let twoOfThree = 0;
+
+    for (let run = 0; run < iterations; run += 1) {
+      const base = run * 7;
+      let qfCorrect = 0;
+      if (pQ0 >= 0 && outcomes[base + 0] === pQ0) qfCorrect += 1;
+      if (pQ1 >= 0 && outcomes[base + 1] === pQ1) qfCorrect += 1;
+      if (pQ2 >= 0 && outcomes[base + 2] === pQ2) qfCorrect += 1;
+      if (pQ3 >= 0 && outcomes[base + 3] === pQ3) qfCorrect += 1;
+
+      let sfCorrect = 0;
+      if (pS0 >= 0 && outcomes[base + 4] === pS0) sfCorrect += 1;
+      if (pS1 >= 0 && outcomes[base + 5] === pS1) sfCorrect += 1;
+
+      const gfCorrect = pC >= 0 && outcomes[base + 6] === pC ? 1 : 0;
+
+      const qOk = qfCorrect >= 2 ? 1 : 0;
+      const sOk = sfCorrect >= 1 ? 1 : 0;
+      qfPass += qOk;
+      sfPass += sOk;
+      gfPass += gfCorrect;
+      if (qOk + sOk + gfCorrect >= 2) twoOfThree += 1;
+    }
+
+    return {
+      qfPassProb: qfPass / iterations,
+      sfPassProb: sfPass / iterations,
+      gfPassProb: gfPass / iterations,
+      twoOfThreeProb: twoOfThree / iterations,
+    };
+  };
+
+  const qfCand = qfResolved.map((q) => {
+    if (q.winner >= 0) return [q.winner];
+    return dedupeCandidates([q.a, q.b].filter((x) => x >= 0));
+  });
+
+  let bestScore = -1;
+  let bestPicks: [number, number, number, number, number, number, number] = [
+    qfCand[0][0],
+    qfCand[1][0],
+    qfCand[2][0],
+    qfCand[3][0],
+    -1,
+    -1,
+    -1,
+  ];
+
+  for (const q0 of qfCand[0]) {
+    for (const q1 of qfCand[1]) {
+      const s0Cand =
+        sf1WinInit >= 0
+          ? [sf1WinInit]
+          : sf1AInit >= 0 && sf1BInit >= 0
+            ? dedupeCandidates([sf1AInit, sf1BInit])
+            : dedupeCandidates([q0, q1].filter((x) => x >= 0));
+
+      for (const q2 of qfCand[2]) {
+        for (const q3 of qfCand[3]) {
+          const s1Cand =
+            sf2WinInit >= 0
+              ? [sf2WinInit]
+              : sf2AInit >= 0 && sf2BInit >= 0
+                ? dedupeCandidates([sf2AInit, sf2BInit])
+                : dedupeCandidates([q2, q3].filter((x) => x >= 0));
+
+          for (const s0 of s0Cand) {
+            for (const s1 of s1Cand) {
+              const cCand =
+                gfWinInit >= 0
+                  ? [gfWinInit]
+                  : gfAInit >= 0 && gfBInit >= 0
+                    ? dedupeCandidates([gfAInit, gfBInit])
+                    : dedupeCandidates([s0, s1].filter((x) => x >= 0));
+
+              for (const c of cCand) {
+                const metrics = evalCard(q0, q1, q2, q3, s0, s1, c);
+                const expectedChallenges =
+                  metrics.qfPassProb + metrics.sfPassProb + metrics.gfPassProb;
+                const score =
+                  expectedChallenges + metrics.gfPassProb * 0.01 + metrics.twoOfThreeProb * 0.001;
+
+                if (score > bestScore) {
+                  bestScore = score;
+                  bestPicks = [q0, q1, q2, q3, s0, s1, c];
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  const recommendedCard: PlayoffPickEmCard = {
+    qfWinners: [
+      toId(bestPicks[0]),
+      toId(bestPicks[1]),
+      toId(bestPicks[2]),
+      toId(bestPicks[3]),
+    ],
+    sfWinners: [toId(bestPicks[4]), toId(bestPicks[5])],
+    champion: toId(bestPicks[6]),
+  };
+
+  const activeCard = card ?? recommendedCard;
+  const activeMetrics = evalCard(
+    toIdx(activeCard.qfWinners[0]),
+    toIdx(activeCard.qfWinners[1]),
+    toIdx(activeCard.qfWinners[2]),
+    toIdx(activeCard.qfWinners[3]),
+    toIdx(activeCard.sfWinners[0]),
+    toIdx(activeCard.sfWinners[1]),
+    toIdx(activeCard.champion),
+  );
 
   return {
     iterations,
     teamOdds,
     recommendedCard,
-    qfPassProb: qfPassCount / iterations,
-    sfPassProb: sfPassCount / iterations,
-    gfPassProb: gfPassCount / iterations,
-    twoOfThreeProb: twoOfThreeCount / iterations,
+    qfPassProb: activeMetrics.qfPassProb,
+    sfPassProb: activeMetrics.sfPassProb,
+    gfPassProb: activeMetrics.gfPassProb,
+    twoOfThreeProb: activeMetrics.twoOfThreeProb,
   };
 }

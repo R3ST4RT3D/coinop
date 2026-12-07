@@ -1,6 +1,7 @@
 {
   "gosh": "BC.Game",
   "the one": "1win",
+  "1w": "1win",
   "1win team": "1win",
   "bb team": "BetBoom",
   "pvision": "PARIVISION",
@@ -17,10 +18,14 @@
   "team falcons": "Falcons",
   "g2 esports": "G2",
   "faze clan": "FaZe",
-  "the mongolz": "The MongolZ",
+  "themongolz": "The MongolZ",
   "aurora gaming": "Aurora",
   "nemiga gaming": "Nemiga",
   "imperial esports": "Imperial",
   "9z team": "9z",
-  "dendele cs": "DENDELE"
+  "dendele cs": "DENDELE",
+  "mongolz": "The MongolZ",
+  "fq": "FlyQuest",
+  "chinggis": "Chinggis Warriors",
+  "cwarriors": "Chinggis Warriors"
 }

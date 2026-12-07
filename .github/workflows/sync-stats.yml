@@ -1,0 +1,35 @@
+name: Sync Liquipedia Map Pools
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync Liquipedia Map Pools & Veto Logs
+        run: npm run sync:stats
+
+      - name: Commit updated map pools
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/tournaments/
+          git diff --staged --quiet || (git commit -m "chore(stats): update Liquipedia map pools and veto logs" && git push)

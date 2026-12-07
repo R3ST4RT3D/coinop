@@ -108,7 +108,6 @@ export function PickEmStrip({
 
   const handleSelectSwissTeam = (teamId: string) => {
     if (!activeSlot) return;
-    // Remove teamId from any existing slot so a team is never duplicated on the card
     const next30: [string | null, string | null] = [
       swissCard.threeZero[0] === teamId ? null : swissCard.threeZero[0],
       swissCard.threeZero[1] === teamId ? null : swissCard.threeZero[1],
@@ -179,34 +178,35 @@ export function PickEmStrip({
 
   return (
     <section className="rounded-xl border border-slate-800 bg-slate-900/90 p-4 shadow-lg">
-      {/* Top Header: Title, Model Toggle & Live Pass Probability */}
+      {/* Top Header: Title, Card Source Indicator, Model Toggle & Pass Odds */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
-        <div className="flex flex-wrap items-center gap-3">
-          <div>
-            <div className="flex items-center gap-2">
-              <h2 className="text-sm font-bold tracking-wide text-slate-100 uppercase">
-                {stage.name} Pick&apos;Em Card
-              </h2>
-              <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-slate-300">
-                {isCustomized ? 'Custom Card' : 'Engine Optimal'}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <h2 className="text-sm font-bold tracking-wide text-slate-100 uppercase">
+            {stage.name} Pick&apos;Em
+          </h2>
+
+          {isCustomized ? (
+            <>
+              <span className="rounded-full border border-amber-400/40 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-200">
+                Custom Card
               </span>
-              {isCustomized && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveSlot(null);
-                    onUseEnginePicks();
-                  }}
-                  className="text-xs font-medium text-sky-400 hover:text-sky-300 hover:underline"
-                >
-                  Use Engine Picks
-                </button>
-              )}
-            </div>
-            <p className="mt-0.5 text-xs text-slate-400">
-              Click any slot to swap a team and test your Pick&apos;Em pass odds.
-            </p>
-          </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveSlot(null);
+                  onUseEnginePicks();
+                }}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-sky-400/70 bg-sky-500/15 px-3 py-1 text-xs font-semibold text-sky-200 shadow-sm transition hover:bg-sky-500/25"
+              >
+                <span>↺</span>
+                <span>Use Engine Optimal</span>
+              </button>
+            </>
+          ) : (
+            <span className="rounded-full border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+              Engine Optimal
+            </span>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -240,12 +240,12 @@ export function PickEmStrip({
             </button>
           </div>
 
-          {/* Live Pass Probability Readout */}
+          {/* Pass Odds Readout */}
           {stage.type === 'swiss' ? (
             <div className="flex items-center gap-3 rounded-lg border border-slate-800 bg-slate-950/90 px-3 py-1.5">
               <div>
                 <div className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
-                  Pass Chance (≥5/10)
+                  Pass Odds (5+ Hits)
                 </div>
                 <div className="font-mono text-base font-bold text-emerald-400">
                   {pct(swissSim?.cardPassProb)}
@@ -263,19 +263,30 @@ export function PickEmStrip({
               )}
             </div>
           ) : (
-            <div className="flex items-center gap-3 rounded-lg border border-slate-800 bg-slate-950/90 px-3 py-1.5">
-              <div>
+            <div className="flex items-center divide-x divide-slate-800 rounded-lg border border-slate-800 bg-slate-950/90 py-1.5">
+              <div className="px-3">
                 <div className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
-                  ≥2/3 Challenges
+                  QF (2/4)
                 </div>
-                <div className="font-mono text-base font-bold text-emerald-400">
-                  {pct(playoffSim?.twoOfThreeProb)}
+                <div className="font-mono text-sm font-bold text-sky-300">
+                  {pct(playoffSim?.qfPassProb)}
                 </div>
               </div>
-              <div className="flex gap-2 border-l border-slate-800 pl-3 font-mono text-[11px] text-slate-300">
-                <span>QF {pct(playoffSim?.qfPassProb)}</span>
-                <span>SF {pct(playoffSim?.sfPassProb)}</span>
-                <span>GF {pct(playoffSim?.gfPassProb)}</span>
+              <div className="px-3">
+                <div className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                  SF (1/2)
+                </div>
+                <div className="font-mono text-sm font-bold text-indigo-300">
+                  {pct(playoffSim?.sfPassProb)}
+                </div>
+              </div>
+              <div className="px-3">
+                <div className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                  Champion
+                </div>
+                <div className="font-mono text-sm font-bold text-amber-300">
+                  {pct(playoffSim?.gfPassProb)}
+                </div>
               </div>
             </div>
           )}
@@ -342,8 +353,11 @@ export function PickEmStrip({
           {/* Advance 3-1 / 3-2 Bucket (6 slots) */}
           <div className="rounded-lg border border-slate-800/80 bg-slate-950/50 p-2.5 lg:col-span-6">
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-xs font-bold text-sky-400">
-                ADVANCE (3-1 OR 3-2 ONLY)
+              <span
+                className="text-xs font-bold text-sky-400"
+                title="Scores in CS2 Pick'Em when the team advances at 3-1 or 3-2 (3-0 finishes count only in the 3-0 bucket)"
+              >
+                ADVANCE (3-1 / 3-2)
               </span>
               <span className="text-[11px] text-slate-500">6 picks</span>
             </div>
@@ -449,9 +463,8 @@ export function PickEmStrip({
           {/* Quarterfinal Winners */}
           <div className="rounded-lg border border-slate-800/80 bg-slate-950/50 p-2.5 lg:col-span-6">
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-xs font-bold text-sky-400">
-                QUARTERFINAL WINNERS (NEED ≥2/4)
-              </span>
+              <span className="text-xs font-bold text-sky-400">QUARTERFINALS</span>
+              <span className="text-[11px] text-slate-500">Need 2+ of 4</span>
             </div>
             <div className="grid grid-cols-2 gap-2">
               {([0, 1, 2, 3] as const).map((idx) => {
@@ -496,9 +509,8 @@ export function PickEmStrip({
           {/* Semifinal Winners */}
           <div className="rounded-lg border border-slate-800/80 bg-slate-950/50 p-2.5 lg:col-span-4">
             <div className="mb-2 flex items-center justify-between">
-              <span className="text-xs font-bold text-indigo-400">
-                FINALISTS (NEED ≥1/2)
-              </span>
+              <span className="text-xs font-bold text-indigo-400">FINALISTS</span>
+              <span className="text-[11px] text-slate-500">Need 1+ of 2</span>
             </div>
             <div className="grid grid-cols-2 gap-2">
               {([0, 1] as const).map((idx) => {

@@ -103,14 +103,14 @@ export function App() {
   }, [persisted]);
 
   const tournament = loaded?.data ?? null;
+  const mapPools = loaded?.mapPools ?? null;
+  const hasMapPools = Boolean(mapPools && Object.keys(mapPools.teams).length > 0);
 
-  // Compute ratings anchored to Pre-Major VRS + Live Major Form adjustments up to active stage
   const ratings = useMemo(() => {
     if (!tournament) return {};
     return computeTeamRatings(tournament, modelMode, activeStageId);
   }, [tournament, modelMode, activeStageId]);
 
-  // End-to-end 4-stage bracket propagation (Stage 1 -> Stage 2 -> Stage 3 -> Playoffs)
   const stagePipeline = useMemo(() => {
     if (!tournament) return null;
 
@@ -160,7 +160,6 @@ export function App() {
     };
   }, [tournament, persisted.matchPicks]);
 
-  // Real-only Swiss bracket for accurate Clinched/Dead/Alive Pick'Em evaluation
   const realSwissBracket = useMemo(() => {
     if (!tournament || !stagePipeline || activeStageId === 'playoffs') return null;
     return buildSwissBracket(
@@ -198,7 +197,6 @@ export function App() {
     };
   }, [persisted.customPlayoffCard, playoffSim]);
 
-  // Run Web Worker simulations whenever stage, model, or bracket picks change
   useEffect(() => {
     if (!tournament || !stagePipeline) return;
     let cancelled = false;
@@ -212,6 +210,8 @@ export function App() {
       runPlayoffSimulation({
         matches: realMatches,
         ratings,
+        modelMode,
+        mapPools,
         card: persisted.customPlayoffCard,
         iterations: 10000,
       }).then((res) => {
@@ -222,10 +222,11 @@ export function App() {
       const seedOverride = stagePipeline.seeds[activeStageId];
       const customCard = persisted.customSwissCards[activeStageId] ?? null;
 
-      // 1. Real-only simulation for true Pick'Em card pass % & engine recommendations
       runSwissSimulation({
         stage,
         ratings,
+        modelMode,
+        mapPools,
         fixedMatches: stage.matches,
         card: customCard,
         seedOverride,
@@ -234,11 +235,12 @@ export function App() {
         if (!cancelled) setRealSwissSim(res);
       });
 
-      // 2. Conditional ("What-If") simulation reflecting user's clicked bracket winners
       const userMatches = stagePipeline[activeStageId].rounds.flatMap((r) => r.matches);
       runSwissSimulation({
         stage,
         ratings,
+        modelMode,
+        mapPools,
         fixedMatches: userMatches,
         card: customCard,
         seedOverride,
@@ -256,6 +258,8 @@ export function App() {
     stagePipeline,
     activeStageId,
     ratings,
+    modelMode,
+    mapPools,
     persisted.customSwissCards,
     persisted.customPlayoffCard,
   ]);
@@ -353,8 +357,7 @@ export function App() {
       : Boolean(persisted.customSwissCards[activeStageId]);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      {/* Top Navigation & Stage Switcher */}
+    <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
       <header className="border-b border-slate-800/90 bg-slate-950/95 backdrop-blur">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div className="flex items-center gap-3">
@@ -365,18 +368,23 @@ export function App() {
               <h1 className="text-sm font-bold text-slate-100 sm:text-base">
                 {tournament.name}
               </h1>
-              <div className="flex items-center gap-2 text-[11px] text-slate-400">
+              <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
                 <span className="inline-flex items-center gap-1">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   {loaded?.source === 'live-github' ? 'Live Sync' : 'Local Data'}
                 </span>
+                {hasMapPools && modelMode === 'live' && (
+                  <>
+                    <span>·</span>
+                    <span className="text-sky-300">7-Map Veto Active</span>
+                  </>
+                )}
                 <span>·</span>
                 <span>Updated {new Date(tournament.lastUpdated).toLocaleDateString()}</span>
               </div>
             </div>
           </div>
 
-          {/* 4-Stage Pipeline Tabs */}
           <nav
             className="flex items-center gap-1 rounded-xl border border-slate-800 bg-slate-900 p-1"
             aria-label="Tournament Stages"
@@ -413,8 +421,7 @@ export function App() {
         </div>
       </header>
 
-      {/* Main Content */}
-      <main className="mx-auto max-w-[1440px] space-y-4 px-4 py-4">
+      <main className="mx-auto w-full max-w-[1440px] flex-1 space-y-4 px-4 py-4">
         <PickEmStrip
           stage={activeStage}
           teams={tournament.teams}
@@ -456,6 +463,7 @@ export function App() {
             matches={stagePipeline.playoffs}
             teams={tournament.teams}
             ratings={ratings}
+            mapPools={mapPools}
             teamOdds={playoffSim?.teamOdds ?? null}
             modelMode={modelMode}
             hasUserPicks={Object.keys(persisted.matchPicks.playoffs).length > 0}
@@ -469,6 +477,7 @@ export function App() {
             bracket={stagePipeline[activeStageId]}
             teams={tournament.teams}
             ratings={ratings}
+            mapPools={mapPools}
             conditionalOdds={condSwissSim?.teamOdds ?? realSwissSim?.teamOdds ?? null}
             modelMode={modelMode}
             hasUserMatchPicks={Object.keys(persisted.matchPicks[activeStageId]).length > 0}
@@ -478,6 +487,19 @@ export function App() {
           />
         )}
       </main>
+
+      <footer className="border-t border-slate-900 px-4 py-3 text-center text-[11px] text-slate-500">
+        Valve VRS baseline · Live fixtures via PandaScore · Map pool &amp; veto data via{' '}
+        <a
+          href="https://liquipedia.net/counterstrike/"
+          target="_blank"
+          rel="noreferrer"
+          className="text-slate-400 underline hover:text-slate-200"
+        >
+          Liquipedia
+        </a>{' '}
+        (CC-BY-SA 3.0)
+      </footer>
     </div>
   );
 }
