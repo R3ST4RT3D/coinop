@@ -2,7 +2,7 @@
   "id": "pgl-singapore-2026",
   "name": "PGL Major Singapore 2026",
   "version": 2,
-  "lastUpdated": "2026-12-10T13:15:12.497Z",
+  "lastUpdated": "2026-12-10T15:10:12.476Z",
   "activeWindow": {
     "startDate": "2026-11-24",
     "endDate": "2026-12-13"
@@ -2138,10 +2138,10 @@
           "teamAId": "fut-esports-cs-go",
           "teamBId": "natus-vincere-cs-go",
           "scoreA": 0,
-          "scoreB": 1,
-          "winnerId": null,
-          "status": "live",
-          "locked": false,
+          "scoreB": 2,
+          "winnerId": "natus-vincere-cs-go",
+          "status": "finished",
+          "locked": true,
           "feedsInto": {
             "matchId": "po-sf1",
             "slot": "B"
@@ -2196,9 +2196,9 @@
           "bucket": "SF1",
           "format": "BO3",
           "teamAId": "g2",
-          "teamBId": null,
-          "scoreA": null,
-          "scoreB": null,
+          "teamBId": "natus-vincere-cs-go",
+          "scoreA": 0,
+          "scoreB": 0,
           "winnerId": null,
           "status": "upcoming",
           "locked": false,
@@ -2206,7 +2206,7 @@
             "matchId": "po-gf",
             "slot": "A"
           },
-          "pandascoreId": 1817178,
+          "pandascoreId": 1817179,
           "scheduledAt": "2026-12-12T09:00:00Z"
         },
         {
@@ -2215,9 +2215,9 @@
           "round": 2,
           "bucket": "SF2",
           "format": "BO3",
-          "teamAId": "g2",
+          "teamAId": null,
           "teamBId": null,
-          "scoreA": 0,
+          "scoreA": null,
           "scoreB": null,
           "winnerId": null,
           "status": "upcoming",
@@ -2226,7 +2226,7 @@
             "matchId": "po-gf",
             "slot": "B"
           },
-          "pandascoreId": 1817179,
+          "pandascoreId": 1817178,
           "scheduledAt": "2026-12-12T12:00:00Z"
         },
         {
