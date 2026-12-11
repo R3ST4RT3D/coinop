@@ -2,7 +2,7 @@
   "id": "pgl-singapore-2026",
   "name": "PGL Major Singapore 2026",
   "version": 2,
-  "lastUpdated": "2026-12-11T13:25:23.146Z",
+  "lastUpdated": "2026-12-11T15:09:03.590Z",
   "activeWindow": {
     "startDate": "2026-11-24",
     "endDate": "2026-12-13"
@@ -2177,8 +2177,8 @@
           "format": "BO3",
           "teamAId": "furia",
           "teamBId": "spirit",
-          "scoreA": 0,
-          "scoreB": 0,
+          "scoreA": 1,
+          "scoreB": 1,
           "winnerId": null,
           "status": "live",
           "locked": false,
