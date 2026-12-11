@@ -2,7 +2,7 @@
   "id": "pgl-singapore-2026",
   "name": "PGL Major Singapore 2026",
   "version": 2,
-  "lastUpdated": "2026-12-11T10:23:33.559Z",
+  "lastUpdated": "2026-12-11T11:56:39.074Z",
   "activeWindow": {
     "startDate": "2026-11-24",
     "endDate": "2026-12-13"
@@ -2157,11 +2157,11 @@
           "format": "BO3",
           "teamAId": "the-one",
           "teamBId": "vitality-cs-go",
-          "scoreA": 1,
+          "scoreA": 2,
           "scoreB": 0,
-          "winnerId": null,
-          "status": "live",
-          "locked": false,
+          "winnerId": "the-one",
+          "status": "finished",
+          "locked": true,
           "feedsInto": {
             "matchId": "po-sf2",
             "slot": "A"
@@ -2187,7 +2187,7 @@
             "slot": "B"
           },
           "pandascoreId": 1817174,
-          "scheduledAt": "2026-12-11T12:00:00Z"
+          "scheduledAt": "2026-12-11T12:20:00Z"
         },
         {
           "id": "po-sf1",
@@ -2215,9 +2215,9 @@
           "round": 2,
           "bucket": "SF2",
           "format": "BO3",
-          "teamAId": null,
+          "teamAId": "the-one",
           "teamBId": null,
-          "scoreA": null,
+          "scoreA": 0,
           "scoreB": null,
           "winnerId": null,
           "status": "upcoming",
