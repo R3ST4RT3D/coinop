@@ -1,6 +1,6 @@
 {
   "tournamentId": "pgl-singapore-2026",
-  "lastUpdated": "2026-12-10T04:37:48.401Z",
+  "lastUpdated": "2026-12-11T04:31:14.465Z",
   "source": "Liquipedia Counter-Strike (CC-BY-SA 3.0)",
   "activeMapPool": [
     "Ancient",
@@ -20,7 +20,7 @@
   ],
   "teams": {
     "natus-vincere-cs-go": {
-      "totalMaps": 118,
+      "totalMaps": 120,
       "totalVetoes": 0,
       "maps": {
         "Nuke": {
@@ -56,18 +56,18 @@
           "firstPicks": 0
         },
         "Dust2": {
-          "played": 21,
-          "wins": 10,
-          "roundsFor": 213,
-          "roundsAgainst": 222,
+          "played": 22,
+          "wins": 11,
+          "roundsFor": 226,
+          "roundsAgainst": 233,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Ancient": {
-          "played": 24,
-          "wins": 20,
-          "roundsFor": 301,
-          "roundsAgainst": 227,
+          "played": 25,
+          "wins": 21,
+          "roundsFor": 314,
+          "roundsAgainst": 237,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -198,7 +198,7 @@
       }
     },
     "fut-esports-cs-go": {
-      "totalMaps": 72,
+      "totalMaps": 74,
       "totalVetoes": 0,
       "maps": {
         "Mirage": {
@@ -218,18 +218,18 @@
           "firstPicks": 0
         },
         "Dust2": {
-          "played": 16,
+          "played": 17,
           "wins": 10,
-          "roundsFor": 190,
-          "roundsAgainst": 163,
+          "roundsFor": 201,
+          "roundsAgainst": 176,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Ancient": {
-          "played": 14,
+          "played": 15,
           "wins": 10,
-          "roundsFor": 167,
-          "roundsAgainst": 125,
+          "roundsFor": 177,
+          "roundsAgainst": 138,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -538,7 +538,7 @@
       }
     },
     "g2": {
-      "totalMaps": 90,
+      "totalMaps": 92,
       "totalVetoes": 0,
       "maps": {
         "Mirage": {
@@ -558,10 +558,10 @@
           "firstPicks": 0
         },
         "Anubis": {
-          "played": 5,
-          "wins": 1,
-          "roundsFor": 47,
-          "roundsAgainst": 66,
+          "played": 6,
+          "wins": 2,
+          "roundsFor": 60,
+          "roundsAgainst": 75,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -582,10 +582,10 @@
           "firstPicks": 0
         },
         "Nuke": {
-          "played": 6,
-          "wins": 1,
-          "roundsFor": 54,
-          "roundsAgainst": 79,
+          "played": 7,
+          "wins": 2,
+          "roundsFor": 67,
+          "roundsAgainst": 89,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -1426,7 +1426,7 @@
       }
     },
     "nip": {
-      "totalMaps": 51,
+      "totalMaps": 53,
       "totalVetoes": 0,
       "maps": {
         "Mirage": {
@@ -1454,10 +1454,10 @@
           "firstPicks": 0
         },
         "Nuke": {
-          "played": 11,
+          "played": 12,
           "wins": 7,
-          "roundsFor": 121,
-          "roundsAgainst": 112,
+          "roundsFor": 131,
+          "roundsAgainst": 125,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -1470,10 +1470,10 @@
           "firstPicks": 0
         },
         "Anubis": {
-          "played": 5,
+          "played": 6,
           "wins": 2,
-          "roundsFor": 62,
-          "roundsAgainst": 62,
+          "roundsFor": 71,
+          "roundsAgainst": 75,
           "firstBans": 0,
           "firstPicks": 0
         }
