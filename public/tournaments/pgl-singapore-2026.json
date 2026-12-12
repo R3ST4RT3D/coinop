@@ -2,7 +2,7 @@
   "id": "pgl-singapore-2026",
   "name": "PGL Major Singapore 2026",
   "version": 2,
-  "lastUpdated": "2026-12-12T13:32:21.100Z",
+  "lastUpdated": "2026-12-12T14:51:05.258Z",
   "activeWindow": {
     "startDate": "2026-11-24",
     "endDate": "2026-12-13"
@@ -2218,10 +2218,10 @@
           "teamAId": "the-one",
           "teamBId": "furia",
           "scoreA": 0,
-          "scoreB": 1,
-          "winnerId": null,
-          "status": "live",
-          "locked": false,
+          "scoreB": 2,
+          "winnerId": "furia",
+          "status": "finished",
+          "locked": true,
           "feedsInto": {
             "matchId": "po-gf",
             "slot": "B"
@@ -2236,9 +2236,9 @@
           "bucket": "GF",
           "format": "BO5",
           "teamAId": "natus-vincere-cs-go",
-          "teamBId": null,
+          "teamBId": "furia",
           "scoreA": 0,
-          "scoreB": null,
+          "scoreB": 0,
           "winnerId": null,
           "status": "upcoming",
           "locked": false,
