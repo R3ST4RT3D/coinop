@@ -2,7 +2,7 @@
   "id": "pgl-singapore-2026",
   "name": "PGL Major Singapore 2026",
   "version": 2,
-  "lastUpdated": "2026-12-12T09:52:15.233Z",
+  "lastUpdated": "2026-12-12T10:56:56.121Z",
   "activeWindow": {
     "startDate": "2026-11-24",
     "endDate": "2026-12-13"
@@ -2198,10 +2198,10 @@
           "teamAId": "g2",
           "teamBId": "natus-vincere-cs-go",
           "scoreA": 0,
-          "scoreB": 0,
-          "winnerId": null,
-          "status": "live",
-          "locked": false,
+          "scoreB": 2,
+          "winnerId": "natus-vincere-cs-go",
+          "status": "finished",
+          "locked": true,
           "feedsInto": {
             "matchId": "po-gf",
             "slot": "A"
@@ -2235,9 +2235,9 @@
           "round": 3,
           "bucket": "GF",
           "format": "BO5",
-          "teamAId": null,
+          "teamAId": "natus-vincere-cs-go",
           "teamBId": null,
-          "scoreA": null,
+          "scoreA": 0,
           "scoreB": null,
           "winnerId": null,
           "status": "upcoming",
