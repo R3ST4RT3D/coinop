@@ -1,6 +1,6 @@
 {
   "tournamentId": "pgl-singapore-2026",
-  "lastUpdated": "2026-12-11T04:31:14.465Z",
+  "lastUpdated": "2026-12-12T04:27:33.114Z",
   "source": "Liquipedia Counter-Strike (CC-BY-SA 3.0)",
   "activeMapPool": [
     "Ancient",
@@ -476,7 +476,7 @@
       }
     },
     "vitality-cs-go": {
-      "totalMaps": 106,
+      "totalMaps": 108,
       "totalVetoes": 0,
       "maps": {
         "Mirage": {
@@ -488,10 +488,10 @@
           "firstPicks": 0
         },
         "Inferno": {
-          "played": 18,
+          "played": 19,
           "wins": 12,
-          "roundsFor": 212,
-          "roundsAgainst": 177,
+          "roundsFor": 219,
+          "roundsAgainst": 190,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -520,10 +520,10 @@
           "firstPicks": 0
         },
         "Cache": {
-          "played": 9,
+          "played": 10,
           "wins": 6,
-          "roundsFor": 111,
-          "roundsAgainst": 92,
+          "roundsFor": 122,
+          "roundsAgainst": 105,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -662,14 +662,14 @@
       }
     },
     "furia": {
-      "totalMaps": 124,
+      "totalMaps": 127,
       "totalVetoes": 0,
       "maps": {
         "Mirage": {
-          "played": 34,
-          "wins": 19,
-          "roundsFor": 388,
-          "roundsAgainst": 339,
+          "played": 35,
+          "wins": 20,
+          "roundsFor": 401,
+          "roundsAgainst": 347,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -690,10 +690,10 @@
           "firstPicks": 0
         },
         "Dust2": {
-          "played": 25,
-          "wins": 16,
-          "roundsFor": 289,
-          "roundsAgainst": 239,
+          "played": 26,
+          "wins": 17,
+          "roundsFor": 305,
+          "roundsAgainst": 253,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -706,10 +706,10 @@
           "firstPicks": 0
         },
         "Ancient": {
-          "played": 12,
+          "played": 13,
           "wins": 5,
-          "roundsFor": 129,
-          "roundsAgainst": 146,
+          "roundsFor": 139,
+          "roundsAgainst": 159,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -986,30 +986,30 @@
       }
     },
     "spirit": {
-      "totalMaps": 86,
+      "totalMaps": 89,
       "totalVetoes": 0,
       "maps": {
         "Dust2": {
-          "played": 24,
+          "played": 25,
           "wins": 19,
-          "roundsFor": 290,
-          "roundsAgainst": 222,
+          "roundsFor": 304,
+          "roundsAgainst": 238,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Ancient": {
-          "played": 17,
-          "wins": 11,
-          "roundsFor": 199,
-          "roundsAgainst": 162,
+          "played": 18,
+          "wins": 12,
+          "roundsFor": 212,
+          "roundsAgainst": 172,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Mirage": {
-          "played": 22,
+          "played": 23,
           "wins": 12,
-          "roundsFor": 256,
-          "roundsAgainst": 232,
+          "roundsFor": 264,
+          "roundsAgainst": 245,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -1734,14 +1734,14 @@
       }
     },
     "the-one": {
-      "totalMaps": 16,
+      "totalMaps": 18,
       "totalVetoes": 0,
       "maps": {
         "Cache": {
-          "played": 5,
-          "wins": 4,
-          "roundsFor": 59,
-          "roundsAgainst": 53,
+          "played": 6,
+          "wins": 5,
+          "roundsFor": 72,
+          "roundsAgainst": 64,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -1762,10 +1762,10 @@
           "firstPicks": 0
         },
         "Inferno": {
-          "played": 2,
-          "wins": 0,
-          "roundsFor": 12,
-          "roundsAgainst": 26,
+          "played": 3,
+          "wins": 1,
+          "roundsFor": 25,
+          "roundsAgainst": 33,
           "firstBans": 0,
           "firstPicks": 0
         },
