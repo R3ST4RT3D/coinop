@@ -2,7 +2,7 @@
   "id": "pgl-singapore-2026",
   "name": "PGL Major Singapore 2026",
   "version": 2,
-  "lastUpdated": "2026-12-13T09:21:35.250Z",
+  "lastUpdated": "2026-12-13T10:54:02.906Z",
   "activeWindow": {
     "startDate": "2026-11-24",
     "endDate": "2026-12-13"
@@ -2243,7 +2243,7 @@
           "status": "upcoming",
           "locked": false,
           "pandascoreId": 1817185,
-          "scheduledAt": "2026-12-13T10:45:00Z"
+          "scheduledAt": "2026-12-13T10:50:00Z"
         }
       ]
     }
