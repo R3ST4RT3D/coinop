@@ -2,7 +2,7 @@
   "id": "pgl-singapore-2026",
   "name": "PGL Major Singapore 2026",
   "version": 2,
-  "lastUpdated": "2026-12-13T14:42:50.389Z",
+  "lastUpdated": "2026-12-13T15:48:12.724Z",
   "activeWindow": {
     "startDate": "2026-11-24",
     "endDate": "2026-12-13"
@@ -2095,7 +2095,7 @@
       "id": "playoffs",
       "name": "Playoffs",
       "type": "playoffs",
-      "status": "active",
+      "status": "completed",
       "defaultFormat": "BO3",
       "deciderFormat": "BO5",
       "initialSeeds": [
@@ -2238,10 +2238,10 @@
           "teamAId": "natus-vincere-cs-go",
           "teamBId": "furia",
           "scoreA": 1,
-          "scoreB": 2,
-          "winnerId": null,
-          "status": "live",
-          "locked": false,
+          "scoreB": 3,
+          "winnerId": "furia",
+          "status": "finished",
+          "locked": true,
           "pandascoreId": 1817185,
           "scheduledAt": "2026-12-13T10:50:00Z"
         }
