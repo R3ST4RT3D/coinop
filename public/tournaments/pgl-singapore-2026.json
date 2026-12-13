@@ -2,7 +2,7 @@
   "id": "pgl-singapore-2026",
   "name": "PGL Major Singapore 2026",
   "version": 2,
-  "lastUpdated": "2026-12-13T13:18:45.304Z",
+  "lastUpdated": "2026-12-13T14:42:50.389Z",
   "activeWindow": {
     "startDate": "2026-11-24",
     "endDate": "2026-12-13"
@@ -2237,7 +2237,7 @@
           "format": "BO5",
           "teamAId": "natus-vincere-cs-go",
           "teamBId": "furia",
-          "scoreA": 0,
+          "scoreA": 1,
           "scoreB": 2,
           "winnerId": null,
           "status": "live",
