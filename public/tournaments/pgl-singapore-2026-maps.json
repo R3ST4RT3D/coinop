@@ -1,6 +1,6 @@
 {
   "tournamentId": "pgl-singapore-2026",
-  "lastUpdated": "2026-12-21T03:46:14.466Z",
+  "lastUpdated": "2026-12-23T03:40:48.141Z",
   "source": "Liquipedia Counter-Strike (CC-BY-SA 3.0)",
   "activeMapPool": [
     "Ancient",
@@ -20,22 +20,22 @@
   ],
   "teams": {
     "natus-vincere-cs-go": {
-      "totalMaps": 126,
+      "totalMaps": 129,
       "totalVetoes": 0,
       "maps": {
         "Nuke": {
-          "played": 11,
-          "wins": 5,
-          "roundsFor": 135,
-          "roundsAgainst": 144,
+          "played": 12,
+          "wins": 6,
+          "roundsFor": 148,
+          "roundsAgainst": 155,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Mirage": {
-          "played": 28,
+          "played": 29,
           "wins": 14,
-          "roundsFor": 302,
-          "roundsAgainst": 278,
+          "roundsFor": 313,
+          "roundsAgainst": 291,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -56,10 +56,10 @@
           "firstPicks": 0
         },
         "Dust2": {
-          "played": 24,
+          "played": 25,
           "wins": 12,
-          "roundsFor": 244,
-          "roundsAgainst": 250,
+          "roundsFor": 252,
+          "roundsAgainst": 263,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -82,38 +82,38 @@
       }
     },
     "astralis": {
-      "totalMaps": 71,
+      "totalMaps": 81,
       "totalVetoes": 0,
       "maps": {
         "Nuke": {
-          "played": 10,
+          "played": 12,
           "wins": 5,
-          "roundsFor": 111,
-          "roundsAgainst": 103,
+          "roundsFor": 129,
+          "roundsAgainst": 129,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Mirage": {
-          "played": 19,
+          "played": 20,
           "wins": 8,
-          "roundsFor": 197,
-          "roundsAgainst": 213,
+          "roundsFor": 209,
+          "roundsAgainst": 229,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Ancient": {
-          "played": 15,
-          "wins": 9,
-          "roundsFor": 166,
-          "roundsAgainst": 163,
+          "played": 19,
+          "wins": 12,
+          "roundsFor": 213,
+          "roundsAgainst": 200,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Dust2": {
-          "played": 15,
+          "played": 16,
           "wins": 3,
-          "roundsFor": 156,
-          "roundsAgainst": 190,
+          "roundsFor": 157,
+          "roundsAgainst": 203,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -126,24 +126,24 @@
           "firstPicks": 0
         },
         "Cache": {
-          "played": 4,
-          "wins": 1,
-          "roundsFor": 43,
-          "roundsAgainst": 54,
+          "played": 6,
+          "wins": 3,
+          "roundsFor": 69,
+          "roundsAgainst": 62,
           "firstBans": 0,
           "firstPicks": 0
         }
       }
     },
     "aurora-gaming": {
-      "totalMaps": 97,
+      "totalMaps": 105,
       "totalVetoes": 0,
       "maps": {
         "Mirage": {
-          "played": 23,
-          "wins": 12,
-          "roundsFor": 245,
-          "roundsAgainst": 257,
+          "played": 25,
+          "wins": 13,
+          "roundsFor": 263,
+          "roundsAgainst": 277,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -156,34 +156,34 @@
           "firstPicks": 0
         },
         "Nuke": {
-          "played": 14,
-          "wins": 8,
-          "roundsFor": 153,
-          "roundsAgainst": 134,
+          "played": 16,
+          "wins": 9,
+          "roundsFor": 179,
+          "roundsAgainst": 157,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Dust2": {
-          "played": 21,
-          "wins": 11,
-          "roundsFor": 232,
-          "roundsAgainst": 232,
+          "played": 23,
+          "wins": 12,
+          "roundsFor": 249,
+          "roundsAgainst": 255,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Inferno": {
-          "played": 14,
+          "played": 15,
           "wins": 6,
-          "roundsFor": 156,
-          "roundsAgainst": 174,
+          "roundsFor": 169,
+          "roundsAgainst": 190,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Cache": {
-          "played": 9,
+          "played": 10,
           "wins": 5,
-          "roundsFor": 96,
-          "roundsAgainst": 107,
+          "roundsFor": 107,
+          "roundsAgainst": 120,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -198,38 +198,38 @@
       }
     },
     "fut-esports-cs-go": {
-      "totalMaps": 74,
+      "totalMaps": 83,
       "totalVetoes": 0,
       "maps": {
         "Mirage": {
-          "played": 19,
-          "wins": 14,
-          "roundsFor": 227,
-          "roundsAgainst": 179,
+          "played": 21,
+          "wins": 16,
+          "roundsFor": 253,
+          "roundsAgainst": 198,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Anubis": {
-          "played": 5,
+          "played": 6,
           "wins": 2,
-          "roundsFor": 61,
-          "roundsAgainst": 64,
+          "roundsFor": 71,
+          "roundsAgainst": 77,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Dust2": {
-          "played": 17,
+          "played": 20,
           "wins": 10,
-          "roundsFor": 201,
-          "roundsAgainst": 176,
+          "roundsFor": 229,
+          "roundsAgainst": 215,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Ancient": {
-          "played": 15,
-          "wins": 10,
-          "roundsFor": 177,
-          "roundsAgainst": 138,
+          "played": 18,
+          "wins": 12,
+          "roundsFor": 212,
+          "roundsAgainst": 165,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -252,14 +252,14 @@
       }
     },
     "mousesports-cs-go": {
-      "totalMaps": 124,
+      "totalMaps": 128,
       "totalVetoes": 0,
       "maps": {
         "Dust2": {
-          "played": 29,
-          "wins": 13,
-          "roundsFor": 305,
-          "roundsAgainst": 325,
+          "played": 30,
+          "wins": 14,
+          "roundsFor": 318,
+          "roundsAgainst": 335,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -272,26 +272,26 @@
           "firstPicks": 0
         },
         "Mirage": {
-          "played": 32,
-          "wins": 23,
-          "roundsFor": 368,
-          "roundsAgainst": 306,
+          "played": 33,
+          "wins": 24,
+          "roundsFor": 381,
+          "roundsAgainst": 314,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Ancient": {
-          "played": 15,
-          "wins": 8,
-          "roundsFor": 171,
-          "roundsAgainst": 156,
+          "played": 16,
+          "wins": 9,
+          "roundsFor": 184,
+          "roundsAgainst": 162,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Nuke": {
-          "played": 17,
-          "wins": 11,
-          "roundsFor": 192,
-          "roundsAgainst": 180,
+          "played": 18,
+          "wins": 12,
+          "roundsFor": 205,
+          "roundsAgainst": 191,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -306,123 +306,123 @@
       }
     },
     "pvision": {
-      "totalMaps": 98,
+      "totalMaps": 86,
       "totalVetoes": 0,
       "maps": {
         "Dust2": {
-          "played": 28,
-          "wins": 16,
-          "roundsFor": 338,
-          "roundsAgainst": 317,
+          "played": 26,
+          "wins": 15,
+          "roundsFor": 315,
+          "roundsAgainst": 285,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Inferno": {
-          "played": 19,
+          "played": 18,
           "wins": 11,
-          "roundsFor": 228,
-          "roundsAgainst": 223,
+          "roundsFor": 218,
+          "roundsAgainst": 210,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Mirage": {
-          "played": 20,
-          "wins": 8,
-          "roundsFor": 194,
-          "roundsAgainst": 216,
+          "played": 16,
+          "wins": 6,
+          "roundsFor": 154,
+          "roundsAgainst": 180,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Ancient": {
-          "played": 22,
-          "wins": 14,
-          "roundsFor": 251,
-          "roundsAgainst": 212,
+          "played": 19,
+          "wins": 11,
+          "roundsFor": 206,
+          "roundsAgainst": 186,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Anubis": {
           "played": 6,
-          "wins": 3,
-          "roundsFor": 70,
-          "roundsAgainst": 75,
+          "wins": 4,
+          "roundsFor": 79,
+          "roundsAgainst": 79,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Cache": {
-          "played": 3,
+          "played": 1,
           "wins": 1,
-          "roundsFor": 37,
-          "roundsAgainst": 39,
+          "roundsFor": 13,
+          "roundsAgainst": 7,
           "firstBans": 0,
           "firstPicks": 0
         }
       }
     },
     "faze": {
-      "totalMaps": 66,
+      "totalMaps": 60,
       "totalVetoes": 0,
       "maps": {
         "Ancient": {
-          "played": 19,
-          "wins": 9,
-          "roundsFor": 214,
-          "roundsAgainst": 203,
+          "played": 14,
+          "wins": 7,
+          "roundsFor": 145,
+          "roundsAgainst": 142,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Anubis": {
-          "played": 8,
-          "wins": 2,
-          "roundsFor": 79,
-          "roundsAgainst": 89,
+          "played": 6,
+          "wins": 1,
+          "roundsFor": 58,
+          "roundsAgainst": 75,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Dust2": {
           "played": 10,
-          "wins": 4,
-          "roundsFor": 96,
-          "roundsAgainst": 118,
-          "firstBans": 0,
-          "firstPicks": 0
-        },
-        "Mirage": {
-          "played": 12,
           "wins": 5,
-          "roundsFor": 118,
-          "roundsAgainst": 130,
-          "firstBans": 0,
-          "firstPicks": 0
-        },
-        "Inferno": {
-          "played": 3,
-          "wins": 0,
-          "roundsFor": 22,
-          "roundsAgainst": 39,
-          "firstBans": 0,
-          "firstPicks": 0
-        },
-        "Nuke": {
-          "played": 9,
-          "wins": 3,
-          "roundsFor": 85,
+          "roundsFor": 92,
           "roundsAgainst": 107,
           "firstBans": 0,
           "firstPicks": 0
         },
-        "Cache": {
-          "played": 5,
+        "Mirage": {
+          "played": 13,
           "wins": 4,
-          "roundsFor": 56,
-          "roundsAgainst": 36,
+          "roundsFor": 119,
+          "roundsAgainst": 147,
+          "firstBans": 0,
+          "firstPicks": 0
+        },
+        "Inferno": {
+          "played": 4,
+          "wins": 0,
+          "roundsFor": 29,
+          "roundsAgainst": 52,
+          "firstBans": 0,
+          "firstPicks": 0
+        },
+        "Nuke": {
+          "played": 10,
+          "wins": 4,
+          "roundsFor": 98,
+          "roundsAgainst": 109,
+          "firstBans": 0,
+          "firstPicks": 0
+        },
+        "Cache": {
+          "played": 3,
+          "wins": 2,
+          "roundsFor": 30,
+          "roundsAgainst": 29,
           "firstBans": 0,
           "firstPicks": 0
         }
       }
     },
     "heroic": {
-      "totalMaps": 47,
+      "totalMaps": 54,
       "totalVetoes": 0,
       "maps": {
         "Ancient": {
@@ -434,10 +434,10 @@
           "firstPicks": 0
         },
         "Nuke": {
-          "played": 10,
-          "wins": 5,
-          "roundsFor": 119,
-          "roundsAgainst": 94,
+          "played": 13,
+          "wins": 8,
+          "roundsFor": 158,
+          "roundsAgainst": 107,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -450,33 +450,33 @@
           "firstPicks": 0
         },
         "Mirage": {
-          "played": 10,
-          "wins": 4,
-          "roundsFor": 93,
-          "roundsAgainst": 106,
+          "played": 12,
+          "wins": 6,
+          "roundsFor": 122,
+          "roundsAgainst": 128,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Dust2": {
-          "played": 9,
+          "played": 10,
           "wins": 5,
-          "roundsFor": 87,
-          "roundsAgainst": 90,
+          "roundsFor": 103,
+          "roundsAgainst": 109,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Cache": {
-          "played": 1,
+          "played": 2,
           "wins": 0,
-          "roundsFor": 6,
-          "roundsAgainst": 13,
+          "roundsFor": 14,
+          "roundsAgainst": 26,
           "firstBans": 0,
           "firstPicks": 0
         }
       }
     },
     "vitality-cs-go": {
-      "totalMaps": 108,
+      "totalMaps": 112,
       "totalVetoes": 0,
       "maps": {
         "Mirage": {
@@ -496,26 +496,26 @@
           "firstPicks": 0
         },
         "Anubis": {
-          "played": 11,
-          "wins": 6,
-          "roundsFor": 127,
-          "roundsAgainst": 110,
+          "played": 13,
+          "wins": 7,
+          "roundsFor": 156,
+          "roundsAgainst": 139,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Dust2": {
-          "played": 30,
-          "wins": 25,
-          "roundsFor": 376,
-          "roundsAgainst": 238,
+          "played": 31,
+          "wins": 26,
+          "roundsFor": 389,
+          "roundsAgainst": 244,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Nuke": {
-          "played": 13,
+          "played": 14,
           "wins": 9,
-          "roundsFor": 160,
-          "roundsAgainst": 124,
+          "roundsFor": 169,
+          "roundsAgainst": 137,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -538,14 +538,14 @@
       }
     },
     "g2": {
-      "totalMaps": 97,
+      "totalMaps": 102,
       "totalVetoes": 0,
       "maps": {
         "Mirage": {
-          "played": 22,
-          "wins": 10,
-          "roundsFor": 235,
-          "roundsAgainst": 231,
+          "played": 24,
+          "wins": 11,
+          "roundsFor": 253,
+          "roundsAgainst": 252,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -558,10 +558,10 @@
           "firstPicks": 0
         },
         "Anubis": {
-          "played": 6,
+          "played": 8,
           "wins": 2,
-          "roundsFor": 60,
-          "roundsAgainst": 75,
+          "roundsFor": 75,
+          "roundsAgainst": 101,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -574,10 +574,10 @@
           "firstPicks": 0
         },
         "Ancient": {
-          "played": 16,
-          "wins": 12,
-          "roundsFor": 199,
-          "roundsAgainst": 160,
+          "played": 17,
+          "wins": 13,
+          "roundsFor": 212,
+          "roundsAgainst": 168,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -600,30 +600,30 @@
       }
     },
     "falcons-esports": {
-      "totalMaps": 87,
+      "totalMaps": 94,
       "totalVetoes": 0,
       "maps": {
         "Nuke": {
-          "played": 6,
-          "wins": 5,
-          "roundsFor": 88,
-          "roundsAgainst": 74,
+          "played": 8,
+          "wins": 7,
+          "roundsFor": 114,
+          "roundsAgainst": 88,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Dust2": {
-          "played": 25,
+          "played": 26,
           "wins": 12,
-          "roundsFor": 285,
-          "roundsAgainst": 288,
+          "roundsFor": 292,
+          "roundsAgainst": 301,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Anubis": {
-          "played": 10,
+          "played": 11,
           "wins": 5,
-          "roundsFor": 110,
-          "roundsAgainst": 105,
+          "roundsFor": 121,
+          "roundsAgainst": 118,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -636,18 +636,18 @@
           "firstPicks": 0
         },
         "Mirage": {
-          "played": 20,
-          "wins": 11,
-          "roundsFor": 225,
-          "roundsAgainst": 205,
+          "played": 22,
+          "wins": 13,
+          "roundsFor": 251,
+          "roundsAgainst": 222,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Inferno": {
-          "played": 10,
-          "wins": 5,
-          "roundsFor": 116,
-          "roundsAgainst": 111,
+          "played": 11,
+          "wins": 6,
+          "roundsFor": 129,
+          "roundsAgainst": 113,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -662,38 +662,38 @@
       }
     },
     "furia": {
-      "totalMaps": 133,
+      "totalMaps": 140,
       "totalVetoes": 0,
       "maps": {
         "Mirage": {
-          "played": 35,
-          "wins": 20,
-          "roundsFor": 401,
-          "roundsAgainst": 347,
+          "played": 36,
+          "wins": 21,
+          "roundsFor": 414,
+          "roundsAgainst": 353,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Inferno": {
-          "played": 21,
-          "wins": 13,
-          "roundsFor": 242,
-          "roundsAgainst": 212,
+          "played": 22,
+          "wins": 14,
+          "roundsFor": 255,
+          "roundsAgainst": 221,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Anubis": {
-          "played": 3,
-          "wins": 1,
-          "roundsFor": 32,
-          "roundsAgainst": 35,
+          "played": 6,
+          "wins": 3,
+          "roundsFor": 64,
+          "roundsAgainst": 66,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Dust2": {
-          "played": 28,
-          "wins": 19,
-          "roundsFor": 331,
-          "roundsAgainst": 267,
+          "played": 29,
+          "wins": 20,
+          "roundsFor": 344,
+          "roundsAgainst": 278,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -714,24 +714,24 @@
           "firstPicks": 0
         },
         "Cache": {
-          "played": 12,
+          "played": 13,
           "wins": 10,
-          "roundsFor": 143,
-          "roundsAgainst": 79,
+          "roundsFor": 157,
+          "roundsAgainst": 95,
           "firstBans": 0,
           "firstPicks": 0
         }
       }
     },
     "themongolz": {
-      "totalMaps": 84,
+      "totalMaps": 89,
       "totalVetoes": 0,
       "maps": {
         "Nuke": {
-          "played": 13,
+          "played": 14,
           "wins": 6,
-          "roundsFor": 153,
-          "roundsAgainst": 161,
+          "roundsFor": 158,
+          "roundsAgainst": 174,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -744,10 +744,10 @@
           "firstPicks": 0
         },
         "Dust2": {
-          "played": 16,
-          "wins": 7,
-          "roundsFor": 156,
-          "roundsAgainst": 167,
+          "played": 18,
+          "wins": 9,
+          "roundsFor": 188,
+          "roundsAgainst": 190,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -760,25 +760,25 @@
           "firstPicks": 0
         },
         "Inferno": {
-          "played": 18,
-          "wins": 9,
-          "roundsFor": 199,
-          "roundsAgainst": 201,
+          "played": 19,
+          "wins": 10,
+          "roundsFor": 212,
+          "roundsAgainst": 210,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Cache": {
-          "played": 6,
-          "wins": 3,
-          "roundsFor": 56,
-          "roundsAgainst": 63,
+          "played": 7,
+          "wins": 4,
+          "roundsFor": 69,
+          "roundsAgainst": 71,
           "firstBans": 0,
           "firstPicks": 0
         }
       }
     },
     "wildcard": {
-      "totalMaps": 17,
+      "totalMaps": 21,
       "totalVetoes": 0,
       "maps": {
         "Nuke": {
@@ -798,18 +798,18 @@
           "firstPicks": 0
         },
         "Inferno": {
-          "played": 1,
-          "wins": 1,
-          "roundsFor": 16,
-          "roundsAgainst": 14,
+          "played": 3,
+          "wins": 2,
+          "roundsFor": 38,
+          "roundsAgainst": 30,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Dust2": {
-          "played": 5,
-          "wins": 1,
-          "roundsFor": 54,
-          "roundsAgainst": 59,
+          "played": 7,
+          "wins": 2,
+          "roundsFor": 74,
+          "roundsAgainst": 79,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -878,30 +878,30 @@
       }
     },
     "mibr": {
-      "totalMaps": 45,
+      "totalMaps": 37,
       "totalVetoes": 0,
       "maps": {
         "Mirage": {
-          "played": 11,
-          "wins": 5,
-          "roundsFor": 128,
-          "roundsAgainst": 127,
+          "played": 8,
+          "wins": 4,
+          "roundsFor": 97,
+          "roundsAgainst": 96,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Ancient": {
-          "played": 8,
-          "wins": 3,
-          "roundsFor": 90,
-          "roundsAgainst": 99,
+          "played": 5,
+          "wins": 2,
+          "roundsFor": 60,
+          "roundsAgainst": 64,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Anubis": {
-          "played": 5,
-          "wins": 4,
-          "roundsFor": 62,
-          "roundsAgainst": 55,
+          "played": 4,
+          "wins": 3,
+          "roundsFor": 46,
+          "roundsAgainst": 42,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -914,10 +914,10 @@
           "firstPicks": 0
         },
         "Nuke": {
-          "played": 9,
+          "played": 8,
           "wins": 4,
-          "roundsFor": 101,
-          "roundsAgainst": 100,
+          "roundsFor": 91,
+          "roundsAgainst": 87,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -986,100 +986,100 @@
       }
     },
     "spirit": {
-      "totalMaps": 89,
+      "totalMaps": 99,
       "totalVetoes": 0,
       "maps": {
         "Dust2": {
-          "played": 25,
-          "wins": 19,
-          "roundsFor": 304,
-          "roundsAgainst": 238,
+          "played": 28,
+          "wins": 21,
+          "roundsFor": 341,
+          "roundsAgainst": 256,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Ancient": {
-          "played": 18,
-          "wins": 12,
-          "roundsFor": 212,
-          "roundsAgainst": 172,
+          "played": 20,
+          "wins": 14,
+          "roundsFor": 244,
+          "roundsAgainst": 196,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Mirage": {
-          "played": 23,
-          "wins": 12,
-          "roundsFor": 264,
-          "roundsAgainst": 245,
+          "played": 25,
+          "wins": 13,
+          "roundsFor": 281,
+          "roundsAgainst": 269,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Nuke": {
-          "played": 10,
-          "wins": 5,
-          "roundsFor": 109,
-          "roundsAgainst": 97,
+          "played": 11,
+          "wins": 6,
+          "roundsFor": 122,
+          "roundsAgainst": 102,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Anubis": {
-          "played": 8,
-          "wins": 5,
-          "roundsFor": 81,
-          "roundsAgainst": 76,
+          "played": 9,
+          "wins": 6,
+          "roundsFor": 94,
+          "roundsAgainst": 87,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Cache": {
-          "played": 5,
-          "wins": 3,
-          "roundsFor": 50,
-          "roundsAgainst": 47,
+          "played": 6,
+          "wins": 4,
+          "roundsFor": 63,
+          "roundsAgainst": 51,
           "firstBans": 0,
           "firstPicks": 0
         }
       }
     },
     "9z": {
-      "totalMaps": 56,
+      "totalMaps": 40,
       "totalVetoes": 0,
       "maps": {
         "Inferno": {
-          "played": 12,
-          "wins": 6,
-          "roundsFor": 132,
-          "roundsAgainst": 124,
+          "played": 8,
+          "wins": 4,
+          "roundsFor": 82,
+          "roundsAgainst": 77,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Ancient": {
-          "played": 9,
-          "wins": 5,
-          "roundsFor": 98,
-          "roundsAgainst": 82,
+          "played": 7,
+          "wins": 4,
+          "roundsFor": 75,
+          "roundsAgainst": 62,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Nuke": {
-          "played": 11,
-          "wins": 9,
-          "roundsFor": 128,
-          "roundsAgainst": 101,
+          "played": 8,
+          "wins": 6,
+          "roundsFor": 89,
+          "roundsAgainst": 72,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Mirage": {
-          "played": 10,
-          "wins": 4,
-          "roundsFor": 105,
-          "roundsAgainst": 107,
+          "played": 7,
+          "wins": 2,
+          "roundsFor": 69,
+          "roundsAgainst": 72,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Dust2": {
-          "played": 11,
-          "wins": 6,
-          "roundsFor": 122,
-          "roundsAgainst": 103,
+          "played": 7,
+          "wins": 3,
+          "roundsFor": 69,
+          "roundsAgainst": 69,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -1094,7 +1094,7 @@
       }
     },
     "bb-team": {
-      "totalMaps": 56,
+      "totalMaps": 51,
       "totalVetoes": 0,
       "maps": {
         "Anubis": {
@@ -1106,42 +1106,42 @@
           "firstPicks": 0
         },
         "Ancient": {
-          "played": 12,
-          "wins": 5,
-          "roundsFor": 126,
-          "roundsAgainst": 126,
+          "played": 9,
+          "wins": 3,
+          "roundsFor": 91,
+          "roundsAgainst": 96,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Mirage": {
-          "played": 14,
-          "wins": 6,
-          "roundsFor": 150,
-          "roundsAgainst": 171,
+          "played": 13,
+          "wins": 5,
+          "roundsFor": 135,
+          "roundsAgainst": 160,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Dust2": {
-          "played": 9,
-          "wins": 5,
-          "roundsFor": 103,
-          "roundsAgainst": 98,
+          "played": 8,
+          "wins": 4,
+          "roundsFor": 90,
+          "roundsAgainst": 92,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Nuke": {
-          "played": 10,
+          "played": 11,
           "wins": 5,
-          "roundsFor": 99,
-          "roundsAgainst": 113,
+          "roundsFor": 103,
+          "roundsAgainst": 126,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Cache": {
-          "played": 5,
+          "played": 4,
           "wins": 2,
-          "roundsFor": 46,
-          "roundsAgainst": 47,
+          "roundsFor": 44,
+          "roundsAgainst": 34,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -1156,30 +1156,30 @@
       }
     },
     "liquid-cs-go": {
-      "totalMaps": 59,
+      "totalMaps": 69,
       "totalVetoes": 0,
       "maps": {
         "Ancient": {
-          "played": 9,
-          "wins": 2,
-          "roundsFor": 76,
-          "roundsAgainst": 109,
+          "played": 10,
+          "wins": 3,
+          "roundsFor": 92,
+          "roundsAgainst": 122,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Inferno": {
-          "played": 9,
+          "played": 10,
           "wins": 6,
-          "roundsFor": 98,
-          "roundsAgainst": 87,
+          "roundsFor": 105,
+          "roundsAgainst": 100,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Mirage": {
-          "played": 11,
-          "wins": 5,
-          "roundsFor": 117,
-          "roundsAgainst": 127,
+          "played": 14,
+          "wins": 7,
+          "roundsFor": 151,
+          "roundsAgainst": 154,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -1200,32 +1200,32 @@
           "firstPicks": 0
         },
         "Anubis": {
-          "played": 9,
-          "wins": 4,
-          "roundsFor": 103,
-          "roundsAgainst": 100,
+          "played": 11,
+          "wins": 6,
+          "roundsFor": 129,
+          "roundsAgainst": 116,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Nuke": {
-          "played": 10,
-          "wins": 4,
-          "roundsFor": 112,
-          "roundsAgainst": 108,
+          "played": 13,
+          "wins": 7,
+          "roundsFor": 151,
+          "roundsAgainst": 130,
           "firstBans": 0,
           "firstPicks": 0
         }
       }
     },
     "nemiga": {
-      "totalMaps": 37,
+      "totalMaps": 40,
       "totalVetoes": 0,
       "maps": {
         "Ancient": {
-          "played": 8,
+          "played": 9,
           "wins": 6,
-          "roundsFor": 115,
-          "roundsAgainst": 81,
+          "roundsFor": 123,
+          "roundsAgainst": 94,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -1238,18 +1238,18 @@
           "firstPicks": 0
         },
         "Anubis": {
-          "played": 3,
-          "wins": 1,
-          "roundsFor": 20,
-          "roundsAgainst": 33,
+          "played": 4,
+          "wins": 2,
+          "roundsFor": 33,
+          "roundsAgainst": 42,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Mirage": {
-          "played": 5,
+          "played": 6,
           "wins": 1,
-          "roundsFor": 52,
-          "roundsAgainst": 66,
+          "roundsFor": 60,
+          "roundsAgainst": 79,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -1280,7 +1280,7 @@
       }
     },
     "dendele-cs": {
-      "totalMaps": 13,
+      "totalMaps": 19,
       "totalVetoes": 0,
       "maps": {
         "Ancient": {
@@ -1300,34 +1300,34 @@
           "firstPicks": 0
         },
         "Cache": {
-          "played": 2,
-          "wins": 0,
-          "roundsFor": 16,
-          "roundsAgainst": 26,
+          "played": 4,
+          "wins": 1,
+          "roundsFor": 39,
+          "roundsAgainst": 53,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Mirage": {
-          "played": 2,
-          "wins": 0,
-          "roundsFor": 22,
-          "roundsAgainst": 32,
+          "played": 4,
+          "wins": 1,
+          "roundsFor": 41,
+          "roundsAgainst": 55,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Nuke": {
-          "played": 2,
+          "played": 3,
           "wins": 1,
-          "roundsFor": 16,
-          "roundsAgainst": 18,
+          "roundsFor": 18,
+          "roundsAgainst": 31,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Anubis": {
-          "played": 1,
-          "wins": 0,
-          "roundsFor": 8,
-          "roundsAgainst": 13,
+          "played": 2,
+          "wins": 1,
+          "roundsFor": 21,
+          "roundsAgainst": 19,
           "firstBans": 0,
           "firstPicks": 0
         }
@@ -1388,30 +1388,30 @@
       }
     },
     "lynn-vision": {
-      "totalMaps": 16,
+      "totalMaps": 11,
       "totalVetoes": 0,
       "maps": {
         "Inferno": {
-          "played": 3,
-          "wins": 2,
-          "roundsFor": 35,
-          "roundsAgainst": 32,
+          "played": 2,
+          "wins": 1,
+          "roundsFor": 22,
+          "roundsAgainst": 24,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Ancient": {
-          "played": 6,
+          "played": 4,
           "wins": 0,
-          "roundsFor": 41,
-          "roundsAgainst": 81,
+          "roundsFor": 21,
+          "roundsAgainst": 52,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Dust2": {
-          "played": 6,
+          "played": 4,
           "wins": 2,
-          "roundsFor": 55,
-          "roundsAgainst": 69,
+          "roundsFor": 38,
+          "roundsAgainst": 40,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -1426,38 +1426,38 @@
       }
     },
     "nip": {
-      "totalMaps": 53,
+      "totalMaps": 52,
       "totalVetoes": 0,
       "maps": {
         "Mirage": {
-          "played": 9,
+          "played": 10,
           "wins": 6,
-          "roundsFor": 121,
-          "roundsAgainst": 107,
+          "roundsFor": 135,
+          "roundsAgainst": 124,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Ancient": {
           "played": 14,
-          "wins": 7,
-          "roundsFor": 153,
-          "roundsAgainst": 157,
+          "wins": 8,
+          "roundsFor": 170,
+          "roundsAgainst": 155,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Inferno": {
-          "played": 7,
-          "wins": 3,
-          "roundsFor": 67,
-          "roundsAgainst": 74,
+          "played": 6,
+          "wins": 2,
+          "roundsFor": 54,
+          "roundsAgainst": 65,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Nuke": {
-          "played": 12,
+          "played": 13,
           "wins": 7,
-          "roundsFor": 131,
-          "roundsAgainst": 125,
+          "roundsFor": 140,
+          "roundsAgainst": 138,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -1470,32 +1470,32 @@
           "firstPicks": 0
         },
         "Anubis": {
-          "played": 6,
+          "played": 4,
           "wins": 2,
-          "roundsFor": 71,
-          "roundsAgainst": 75,
+          "roundsFor": 46,
+          "roundsAgainst": 46,
           "firstBans": 0,
           "firstPicks": 0
         }
       }
     },
     "m80-cs-go": {
-      "totalMaps": 22,
+      "totalMaps": 26,
       "totalVetoes": 0,
       "maps": {
         "Mirage": {
-          "played": 7,
+          "played": 8,
           "wins": 3,
-          "roundsFor": 73,
-          "roundsAgainst": 83,
+          "roundsFor": 75,
+          "roundsAgainst": 96,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Inferno": {
-          "played": 5,
+          "played": 7,
           "wins": 2,
-          "roundsFor": 53,
-          "roundsAgainst": 62,
+          "roundsFor": 71,
+          "roundsAgainst": 88,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -1524,40 +1524,40 @@
           "firstPicks": 0
         },
         "Ancient": {
-          "played": 3,
+          "played": 4,
           "wins": 1,
-          "roundsFor": 25,
-          "roundsAgainst": 40,
+          "roundsFor": 33,
+          "roundsAgainst": 53,
           "firstBans": 0,
           "firstPicks": 0
         }
       }
     },
     "100-thieves-cs-go": {
-      "totalMaps": 45,
+      "totalMaps": 51,
       "totalVetoes": 0,
       "maps": {
         "Dust2": {
-          "played": 11,
-          "wins": 6,
-          "roundsFor": 126,
-          "roundsAgainst": 111,
+          "played": 13,
+          "wins": 7,
+          "roundsFor": 139,
+          "roundsAgainst": 131,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Nuke": {
-          "played": 9,
+          "played": 10,
           "wins": 2,
-          "roundsFor": 90,
-          "roundsAgainst": 102,
+          "roundsFor": 94,
+          "roundsAgainst": 115,
           "firstBans": 0,
           "firstPicks": 0
         },
         "Mirage": {
-          "played": 7,
-          "wins": 5,
-          "roundsFor": 79,
-          "roundsAgainst": 61,
+          "played": 8,
+          "wins": 6,
+          "roundsFor": 92,
+          "roundsAgainst": 65,
           "firstBans": 0,
           "firstPicks": 0
         },
@@ -1586,10 +1586,10 @@
           "firstPicks": 0
         },
         "Anubis": {
-          "played": 1,
-          "wins": 0,
-          "roundsFor": 10,
-          "roundsAgainst": 13,
+          "played": 3,
+          "wins": 1,
+          "roundsFor": 34,
+          "roundsAgainst": 37,
           "firstBans": 0,
           "firstPicks": 0
         }
